@@ -1,39 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>This is a Scroller - from myuu</title>
+  <title>This is a Scrolling Banner - from myuu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&amp;family=Fredoka:wght@300..700&amp;family=Google+Sans+Code:ital,wght@0,400..700;1,400..700&amp;family=Inter:wght@300..800&amp;family=Noto+Sans+JP:wght@400;700&amp;family=Nunito:wght@300..900&amp;family=Orbitron:wght@400..900&amp;family=Quicksand:wght@300..700&amp;family=Share+Tech+Mono&amp;family=Sniglet:wght@400;800&amp;display=swap" rel="stylesheet">
   <style>
-    /* Google Fonts import fallbacks */
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Orbitron:wght@500;700;900&family=Press+Start+2P&family=Share+Tech+Mono&family=Fredoka:wght@500;700&family=Quicksand:wght@500;700&family=Nunito:wght@400;600;800&family=Sniglet:wght@400&family=Hachi+Maru+Pop&family=Nanum+Gothic&family=Noto+Sans+JP:wght@100..900&family=Gaegu&display=swap');
-
     :root {
-      /* Theme colors (Modern dark UI) */
-       --bg-dark: #fefbf7d9;
-      --bg-sidebar: #fefbf7d9;
-      --bg-card: #faeded;
-      --border: #dad8d4;
-      --text: #868789;
-      --text-muted: #868789;
+      /* Cozy Warm Aesthetic & Palette (matching stream overlays) */
+      --bg-dark: #0e1118;
+      --bg-light: #fff4f3;
+      --bg-sidebar-dark: #171c26;
+      --bg-sidebar-light: #fefbf7;
+      --bg-card: #ffcdc97d;
+      --bg-card-hover: #ffcdc975;
+      --border: #bc8984;
+      --border-light: #e8c4c1;
+      --text: #c96353;
+      --text-muted: #b32813;
       --brand: #ffa5a5;
-      --accent: #ffa5a5; /* Festive Red */
-      --accent-green: #aaffe3; /* Festive Green */
-      --radius: 12px;
-      --radius-sm: 8px;
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-      --font: 'Sniglet', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      /* Widget Customizable CSS variables */
-      --ticker-font: 'Inter', sans-serif;
-      --ticker-text-color: #ffffff;
-      --ticker-highlight-color: #ef4444;
-      --ticker-bg-color: rgba(22, 26, 34, 0.85);
-      --ticker-border-color: #2d3646;
-      --ticker-border-width: 1px;
-      --ticker-glow-intensity: 0px;
-      --ticker-font-size: 16px;
-      --ticker-speed: 35s;
+      --brand-hover: #ffbebe;
+      --accent: #aaffe3;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --accent-yellow: #f59e0b;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --font: 'Google Sans Code', monospace, sans-serif;
+      --font-header: 'Google Sans Code', monospace, sans-serif;
+      --font-cute: 'Quicksand', sans-serif;
     }
 
     * {
@@ -43,74 +40,121 @@
     }
 
     body {
-      font-family: var(--font);
-      background-color: var(--bg-dark);
+      background-color: var(--bg-light);
       color: var(--text);
       overflow-x: hidden;
       height: 100vh;
       display: flex;
       flex-direction: column;
+      font-family: var(--font);
+      font-size: 0.95rem;
     }
 
-    /* Core Application Shell */
+    /* Scrollbars matching stream theme */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    /* Core Application Header */
     .app-header {
-      background-color: var(--bg-sidebar);
+      background-color: var(--bg-sidebar-light);
       border-bottom: 1px solid var(--border);
       padding: 12px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       z-index: 100;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      box-shadow: 0 2px 10px rgba(112, 74, 68, 0.08);
+      flex-shrink: 0;
     }
 
     .brand-title {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
+      font-family: var(--font-header);
+    }
+
+    .brand-title-icon {
+      font-size: 1.8rem;
+      filter: drop-shadow(0 2px 4px rgba(255, 165, 165, 0.5));
+      animation: gentle-bob 3s ease-in-out infinite;
+    }
+
+    @keyframes gentle-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .brand-title-text h1 {
+      font-size: 1.85rem;
+      letter-spacing: 0.02em;
+      color: #704a44;
+      line-height: 1.1;
+      font-family: 'Chewy', cursive, sans-serif;
+    }
+
+    .brand-title-text sup {
+      font-size: 0.45em;
+      color: #ff5689;
+      margin-left: 2px;
+    }
+
+    .brand-title-text span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: block;
+      letter-spacing: 0.02em;
+      font-family: var(--font);
+      font-weight: 500;
     }
 
     .brand-title span.badge {
-      font-size: 0.7rem;
-      font-weight: 600;
-      background: linear-gradient(135deg, var(--accent), var(--accent-green));
-      color: white;
-      padding: 2px 8px;
-      border-radius: 12px;
+      font-size: 0.75rem;
+      font-family: var(--font);
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff7b91, #ffa5a5);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 20px;
       text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 2px 6px rgba(255, 123, 145, 0.3);
     }
 
     .header-actions {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
     }
 
+    /* Buttons */
     .btn {
       font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 16px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: all 0.2s ease;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      user-select: none;
     }
 
     .btn-primary {
       background-color: var(--brand);
-      color: white;
+      color: #522722;
+      border-color: #f79494;
     }
 
     .btn-primary:hover {
-      background-color: #1d4ed8;
+      background-color: var(--brand-hover);
       transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 165, 165, 0.4);
     }
 
     .btn-secondary {
@@ -120,10 +164,22 @@
     }
 
     .btn-secondary:hover {
-      background-color: var(--border);
+      background-color: var(--bg-card-hover);
+      transform: translateY(-1px);
     }
 
-    /* Layout grid container split */
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.75rem;
+    }
+
+    .btn-icon-only {
+      padding: 6px;
+      min-width: 30px;
+      justify-content: center;
+    }
+
+    /* Layout Structure */
     .app-body {
       display: flex;
       flex: 1;
@@ -131,46 +187,41 @@
       position: relative;
     }
 
-    /* Left Sidebar: Controls */
+    /* Sidebar controls */
     .sidebar {
-      width: 400px;
-      background-color: var(--bg-sidebar);
+      width: 450px;
+      max-width: 450px;
+      background-color: var(--bg-sidebar-light);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       overflow-y: auto;
       z-index: 10;
+      flex-shrink: 0;
     }
 
-    .sidebar-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .sidebar-header h2 {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .control-group {
-      padding: 16px 20px;
+    .sidebar-section {
+      padding: 18px 20px;
       border-bottom: 1px solid var(--border);
     }
 
-    .control-group-title {
-      font-size: 0.85rem;
-      font-weight: 700;
+    .sidebar-section-title {
+      font-family: var(--font-header);
+      font-size: 0.88rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 12px;
+      color: #704a44;
+      margin-bottom: 14px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .sidebar-section-title span.title-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .control-row {
@@ -183,35 +234,268 @@
 
     label {
       display: block;
-      font-size: 0.85rem;
-      font-weight: 500;
+      font-size: 0.78rem;
+      font-weight: 700;
       margin-bottom: 6px;
       color: var(--text);
     }
 
-    select, input[type="text"], input[type="number"], textarea {
-      width: 100%;
-      background-color: var(--bg-dark);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.2s;
+    .label-desc {
+      font-size: 0.72rem;
+      font-weight: normal;
+      color: var(--text-muted);
+      margin-top: -3px;
+      margin-bottom: 6px;
     }
 
-    select:focus, input[type="text"]:focus, textarea:focus {
-      border-color: var(--brand);
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      background-color: var(--bg-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     textarea {
       resize: vertical;
-      font-size: 0.85rem;
+      min-height: 70px;
+      max-height: 380px;
       line-height: 1.4;
     }
 
+    .textarea-container {
+      position: relative;
+    }
+
+    .textarea-resize-hint {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .drag-hint-badge {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: #ffcdc960;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-light);
+    }
+
+    /* 
+      ====================================
+      INTERACTIVE DRAGGABLE RESIZE HANDLES 
+      ====================================
+    */
+    .banner-resize-box {
+      position: absolute;
+      inset: -5px;
+      border: 2px dashed rgba(235, 99, 131, 0.55);
+      border-radius: calc(var(--radius-sm) + 6px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+      z-index: 25;
+    }
+
+    .stream-banner-wrapper:hover .banner-resize-box,
+    .stream-banner-wrapper.is-dragging .banner-resize-box,
+    .stream-banner-wrapper.is-resizing .banner-resize-box {
+      opacity: 1;
+      border-color: #eb6383;
+    }
+
+    .resize-handle {
+      position: absolute;
+      background-color: #ffffff;
+      border: 2px solid #eb6383;
+      pointer-events: auto;
+      z-index: 30;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .resize-handle:hover {
+      background-color: #ffcdc9;
+    }
+
+    /* Top & Bottom Height Handles */
+    .resize-handle.handle-top {
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      cursor: ns-resize;
+      width: 38px;
+      height: 9px;
+      border-radius: 5px;
+    }
+    .resize-handle.handle-top:hover {
+      transform: translateX(-50%) scale(1.15);
+    }
+
+    .resize-handle.handle-bottom {
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      cursor: ns-resize;
+      width: 38px;
+      height: 9px;
+      border-radius: 5px;
+    }
+    .resize-handle.handle-bottom:hover {
+      transform: translateX(-50%) scale(1.15);
+    }
+
+    /* Left & Right Width Handles */
+    .resize-handle.handle-left {
+      left: -7px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: ew-resize;
+      width: 9px;
+      height: 32px;
+      border-radius: 5px;
+    }
+    .resize-handle.handle-left:hover {
+      transform: translateY(-50%) scale(1.15);
+    }
+
+    .resize-handle.handle-right {
+      right: -7px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: ew-resize;
+      width: 9px;
+      height: 32px;
+      border-radius: 5px;
+    }
+    .resize-handle.handle-right:hover {
+      transform: translateY(-50%) scale(1.15);
+    }
+
+    /* Corner Scale Handles (Height + Font Size) */
+    .resize-handle.handle-corner-tl {
+      top: -7px;
+      left: -7px;
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      cursor: nwse-resize;
+    }
+    .resize-handle.handle-corner-tr {
+      top: -7px;
+      right: -7px;
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      cursor: nesw-resize;
+    }
+    .resize-handle.handle-corner-bl {
+      bottom: -7px;
+      left: -7px;
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      cursor: nesw-resize;
+    }
+    .resize-handle.handle-corner-br {
+      bottom: -7px;
+      right: -7px;
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      cursor: nwse-resize;
+    }
+
+    .resize-handle[class*="handle-corner-"]:hover {
+      transform: scale(1.3);
+    }
+
+    /* Move Badge Pill */
+    .banner-move-badge {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #522722;
+      color: #fff4f3;
+      border: 1px solid #eb6383;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: grab;
+      pointer-events: auto;
+      z-index: 35;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+      white-space: nowrap;
+      user-select: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .stream-banner-wrapper:hover .banner-move-badge,
+    .stream-banner-wrapper.is-dragging .banner-move-badge,
+    .stream-banner-wrapper.is-resizing .banner-move-badge {
+      opacity: 1;
+    }
+
+    .banner-move-badge:active {
+      cursor: grabbing;
+      transform: translateX(-50%) scale(0.97);
+    }
+
+    /* Live Dimensions Tooltip */
+    .drag-dimension-tooltip {
+      position: absolute;
+      bottom: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(18, 20, 26, 0.95);
+      color: #fff;
+      border: 1px solid #ffa5a5;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-family: monospace;
+      font-weight: 700;
+      pointer-events: none;
+      z-index: 35;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+    }
+
+    .stream-banner-wrapper.is-dragging .drag-dimension-tooltip,
+    .stream-banner-wrapper.is-resizing .drag-dimension-tooltip {
+      opacity: 1;
+    }
+
+    /* Hide transform handles completely in OBS Mode */
+    body.obs-mode .banner-resize-box,
+    body.obs-mode .resize-handle,
+    body.obs-mode .banner-move-badge,
+    body.obs-mode .drag-dimension-tooltip {
+      display: none !important;
+    }
+
+    select:focus, input[type="text"]:focus, input[type="number"]:focus, textarea:focus {
+      border-color: #eb6383;
+      box-shadow: 0 0 0 3px rgba(255, 165, 165, 0.25);
+    }
+
+    /* Range slider styled like cozy theme */
     .range-container {
       display: flex;
       align-items: center;
@@ -220,134 +504,401 @@
 
     input[type="range"] {
       flex: 1;
-      accent-color: var(--brand);
-      background: var(--bg-dark);
+      accent-color: #eb6383;
+      background: #e8c4c1;
       height: 6px;
       border-radius: 3px;
       outline: none;
+      cursor: pointer;
     }
 
     .range-val {
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-family: monospace;
       color: var(--text-muted);
-      min-width: 32px;
+      min-width: 44px;
       text-align: right;
+      font-weight: bold;
     }
 
-    /* Color Pickers grid */
-    .color-pickers-grid {
+    /* Grid toggles & buttons */
+    .segmented-control {
+      display: flex;
+      background-color: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .segmented-item {
+      flex: 1;
+      text-align: center;
+      padding: 6px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+      user-select: none;
+    }
+
+    .segmented-item:hover {
+      background-color: rgba(255, 205, 201, 0.3);
+    }
+
+    .segmented-item.active {
+      background-color: var(--brand);
+      color: #522722;
+      border-color: #f79494;
+      box-shadow: 0 1px 4px rgba(255, 165, 165, 0.3);
+    }
+
+    /* Preset Themes Grid */
+    .palette-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .picker-item {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .picker-row {
-      display: flex;
-      align-items: center;
       gap: 8px;
     }
 
-    .picker-row input[type="color"] {
-      width: 35px;
-      height: 30px;
+    .palette-btn {
+      background-color: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
+      padding: 9px;
       cursor: pointer;
-      background: none;
-      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      font-family: var(--font);
     }
 
-    .picker-row span {
+    .palette-btn.active {
+      border-color: #eb6383;
+      background-color: rgba(255, 165, 165, 0.25);
+      box-shadow: 0 0 8px rgba(235, 99, 131, 0.2);
+    }
+
+    .palette-btn:hover:not(.active) {
+      background-color: var(--bg-card-hover);
+    }
+
+    .palette-colors {
+      display: flex;
+      gap: 5px;
+    }
+
+    .color-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+
+    .palette-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Color picker swatches row */
+    .custom-swatches-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .swatch-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .swatch-item span {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .color-picker-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 44px;
+      border-radius: 50%;
+      border: 2px dashed var(--border);
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-card);
+      transition: transform 0.15s ease, border-color 0.2s;
+    }
+
+    .color-picker-wrapper:hover {
+      transform: scale(1.08);
+      border-color: #eb6383;
+    }
+
+    .color-picker-wrapper input[type="color"] {
+      position: absolute;
+      opacity: 0;
+      width: 150%;
+      height: 150%;
+      cursor: pointer;
+    }
+
+    .color-picker-preview {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transition: transform 0.1s ease;
+    }
+
+    /* Toggle switch matching stream aesthetic */
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #e8c4c1;
+      border: 1px solid var(--border);
+      transition: .3s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: var(--text-muted);
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--brand);
+      border-color: #eb6383;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+      background-color: #522722;
+    }
+
+    /* Multi-item message list manager */
+    .message-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .message-item-card {
+      background-color: var(--bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s;
+    }
+
+    .message-item-card:hover {
+      border-color: var(--border);
+    }
+
+    .message-item-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: var(--brand);
+      color: #522722;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .message-item-text {
+      flex: 1;
       font-size: 0.8rem;
-      font-family: monospace;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .message-item-delete {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 2px 4px;
+      border-radius: 4px;
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    .message-item-delete:hover {
+      color: #e11d48;
+      background-color: #ffcdc960;
+    }
+
+    /* Stream Setup Tip Box */
+    .setup-guide-container {
+      padding: 16px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin: 16px 0 0 0 ;
+    }
+
+    .setup-guide-container strong {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .setup-steps {
+      list-style-type: none;
+    }
+
+    .setup-steps li {
+      font-size: 0.8rem;
+      line-height: 1.45;
+      margin-bottom: 8px;
+      color: var(--text);
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .setup-steps li::before {
+      content: "✦";
+      color: #eb6383;
+      font-weight: bold;
+      font-size: 0.95rem;
+      position: absolute;
+      left: 3px;
+      top: -1px;
+    }
+
+    .setup-steps strong {
+      display: inline;
       color: var(--text-muted);
     }
 
-    /* Right Section: Virtual Monitor & Help */
+    .setup-steps code {
+      background-color: #ffcdc960;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font);
+      font-size: 0.8em;
+      border: 1px solid var(--border);
+    }
+
+    /* Live Preview Main Workspace */
     .main-workspace {
       flex: 1;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background-color: #0b0d10;
+      background-color: #12141a;
       position: relative;
     }
 
-    /* Live Preview Toolbar */
     .workspace-toolbar {
-      background-color: var(--bg-sidebar);
+      background-color: var(--bg-sidebar-light);
       border-bottom: 1px solid var(--border);
       padding: 10px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       z-index: 5;
+      flex-shrink: 0;
     }
 
     .toolbar-title {
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .bg-selector-grid {
       display: flex;
       gap: 6px;
+      align-items: center;
     }
 
     .bg-option {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: 2px solid var(--border);
       cursor: pointer;
       transition: all 0.2s ease;
+      position: relative;
     }
 
-    .bg-option:hover { transform: scale(1.1); }
-    .bg-option.active { border-color: var(--brand); box-shadow: 0 0 6px var(--brand); }
+    .bg-option:hover, .bg-custom-wrapper:hover {
+      transform: scale(1.1);
+    }
 
-    .bg-dark { background-color: #0c0d0f; }
-    .bg-greenscreen { background-color: #00b140; }
+    .bg-option.active, .bg-custom-wrapper.active {
+      border-color: #eb6383;
+      box-shadow: 0 0 6px rgba(235, 99, 131, 0.7);
+    }
+
+    .bg-dark { background-color: #0c0d0f !important; }
+    .bg-greenscreen { background-color: #00b140 !important; }
+
 
     .virtual-screen.bg-dark { background-color: #0c0d0f !important; }
     .virtual-screen.bg-greenscreen { background-color: #00b140 !important; }
-
-    /* Custom color circle for backdrop */
-    .bg-custom-wrapper {
-      position: relative;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 2px solid var(--border);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+    .virtual-screen.bg-checker {
+      background-color: transparent !important;
+      background-image: repeating-conic-gradient(#222733 0% 25%, #181c25 0% 50%) !important;
+      background-size: 20px 20px !important;
     }
 
-    .bg-custom-wrapper input[type="color"] {
-      position: absolute;
-      width: 150%;
-      height: 150%;
-      cursor: pointer;
-      border: none;
-      padding: 0;
-      background: none;
-    }
-
-    /* Interactive Preview Monitor */
+    /* Screen Container Frame */
     .screen-container {
       flex: 1;
       display: flex;
@@ -356,210 +907,260 @@
       padding: 24px;
       overflow: hidden;
       position: relative;
-	  background-color: #dad8d4;
-
+      background-color: #fefbf7d9;
     }
 
     .virtual-screen {
       width: 100%;
       aspect-ratio: 16/9;
-      max-width: 1000px;
-      background-color: #000;
-      border: 8px solid #dad8d4;
+      max-width: 980px;
+      background-color: #0c0d0f;
+      border: 2px solid var(--border);
       border-radius: var(--radius);
-      box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+      box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Inner gameplay view backdrop mock */
-    .preview-backdrop {
+    /* Stream Mock Elements in Monitor */
+    .mock-stream-content {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      text-align: center;
-      color: rgba(255,255,255,0.1);
-      user-select: none;
       z-index: 1;
+      opacity: 0.18;
     }
 
-    .preview-backdrop h3 {
-      font-size: 2rem;
-      font-weight: 800;
+    .mock-stream-content svg {
+      width: 180px;
+      height: 180px;
+      fill: #ffffff;
     }
 
-    /* THE STREAM TEXT SCROLLER VIEWPORT */
+    .mock-stream-content p {
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      margin-top: 10px;
+      text-transform: uppercase;
+      font-family: var(--font);
+    }
+
+    /* Viewport containing overlay */
     .overlay-viewport {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
       height: 100%;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    /* Ticker bars container styles depending on Position setting */
-    .ticker-bar {
-      position: absolute;
-      background-color: var(--ticker-bg-color);
-      border-color: var(--ticker-border-color);
-      box-shadow: 0 0 var(--ticker-glow-intensity) var(--ticker-border-color);
-      font-family: var(--ticker-font);
-      color: var(--ticker-text-color);
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      pointer-events: auto;
       z-index: 10;
-    }
-
-    /* Top and Bottom Tickers (Horizontal) */
-    .ticker-bar.position-top, .ticker-bar.position-bottom {
-      left: 0;
-      width: 100%;
-      height: 48px;
-    }
-    .ticker-bar.position-top {
-      top: 0;
-      border-bottom: var(--ticker-border-width) solid var(--ticker-border-color);
-    }
-    .ticker-bar.position-bottom {
-      bottom: 0;
-      border-top: var(--ticker-border-width) solid var(--ticker-border-color);
-    }
-
-    /* Left and Right Tickers (Vertical Sidebars) */
-    .ticker-bar.position-left, .ticker-bar.position-right {
-      top: 0;
-      width: 48px;
-      height: 100%;
+      pointer-events: none;
+      display: flex;
       flex-direction: column;
     }
-    .ticker-bar.position-left {
-      left: 0;
-      border-right: var(--ticker-border-width) solid var(--ticker-border-color);
-    }
-    .ticker-bar.position-right {
-      right: 0;
-      border-left: var(--ticker-border-width) solid var(--ticker-border-color);
-    }
 
-    /* ACCENT LABEL (e.g., "NEWS:", "ANNOUNCEMENT:") */
-    .ticker-badge {
-      height: 100%;
-      background-color: var(--ticker-highlight-color);
-      color: #ffffff;
-      font-weight: bold;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    /* 
+      ====================================
+      SCROLLING BANNER CONTAINER & MARQUEE 
+      ====================================
+    */
+    .stream-banner-wrapper {
+      position: absolute;
+      left: 0;
+      right: 0;
+      pointer-events: auto;
+      transition: top 0.3s ease, bottom 0.3s ease, padding 0.2s ease, border-radius 0.2s ease;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0 16px;
-      z-index: 20;
-      box-shadow: 2px 0 8px rgba(0,0,0,0.3);
-      white-space: nowrap;
-    }
-
-    .ticker-bar.position-left .ticker-badge, .ticker-bar.position-right .ticker-badge {
       width: 100%;
-      height: auto;
-      padding: 12px 4px;
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
     }
 
-    /* THE ACTUAL SCROLLING WRAPPER */
-    .ticker-track {
-      flex: 1;
+    /* Position variants */
+    .stream-banner-wrapper.pos-top {
+      top: 0;
+      bottom: auto;
+    }
+
+    .stream-banner-wrapper.pos-bottom {
+      bottom: 0;
+      top: auto;
+    }
+
+    .stream-banner-wrapper.pos-island-top {
+      top: 24px;
+      bottom: auto;
+      padding: 0 24px;
+    }
+
+    .stream-banner-wrapper.pos-island-bottom {
+      bottom: 24px;
+      top: auto;
+      padding: 0 24px;
+    }
+
+    .stream-banner-wrapper.pos-custom {
+      /* Dynamic top percentage set via JS style */
+      bottom: auto;
+    }
+
+    /* The visual bar itself */
+    .stream-banner-bar {
+      width: 100%;
+      height: 48px;
       display: flex;
       align-items: center;
-      white-space: nowrap;
-      width: 100%;
-      height: 100%;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      background: rgba(255, 244, 243, 0.95);
+      transition: height 0.2s ease, border-radius 0.2s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .ticker-bar.position-left .ticker-track, .ticker-bar.position-right .ticker-track {
-      flex-direction: column;
-      justify-content: flex-start;
-      height: 100%;
-      width: 100%;
-    }
-
-    /* THE SCROLLING TEXT CONTENT CONTAINER */
-    .ticker-content {
-      display: inline-flex;
+    /* Fixed Left Badge / Prefix */
+    .banner-prefix-badge {
+      display: flex;
       align-items: center;
-      gap: 40px; /* Custom gap between headlines */
-      padding-left: 20px;
-      font-size: var(--ticker-font-size);
-      font-weight: 600;
+      gap: 6px;
+      padding: 0 16px;
+      height: 100%;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: var(--brand);
+      color: #522722;
+      flex-shrink: 0;
+      z-index: 5;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+      user-select: none;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .ticker-bar.position-left .ticker-content, .ticker-bar.position-right .ticker-content {
-      flex-direction: column;
-      padding-left: 0;
-      padding-top: 20px;
-      gap: 60px;
+    .banner-prefix-badge .prefix-icon {
+      font-size: 1rem;
     }
 
-    /* Highlight style for [bracketed] text inside scroller */
-    .highlight-text {
-      color: var(--ticker-highlight-color);
-      text-shadow: 0 0 5px var(--ticker-highlight-color);
-      display: inline;
-      padding: 0;
-      margin-left: var(--highlight-spacing, 3px);
-      margin-right: var(--highlight-spacing, 3px);
-    }
-    .ticker-bar.position-left .highlight-text, .ticker-bar.position-right .highlight-text {
-      display: block;
-      margin: var(--highlight-spacing, 3px) 0;
+    /* Marquee Track Container */
+    .marquee-container {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent 0%, black 15px, black calc(100% - 15px), transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15px, black calc(100% - 15px), transparent 100%);
     }
 
-    /* MARQUEE ANIMATION EFFECTS */
-    /* Horizontal left-to-right */
-    @keyframes scroll-left {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      white-space: nowrap;
+      will-change: transform;
+      animation: marquee-scroll 25s linear infinite;
     }
 
-    /* Vertical top-to-bottom */
-    @keyframes scroll-up {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-50%); }
-    }
-
-    /* Applying animations dynamically */
-    .scroll-horizontal {
-      animation: scroll-left var(--ticker-speed) linear infinite;
-    }
-
-    .scroll-vertical {
-      animation: scroll-up var(--ticker-speed) linear infinite;
-    }
-
-    /* Pause on Hover (Streamer/User interactive preview) */
-    .ticker-track:hover .ticker-content {
+    .marquee-track.pause-on-hover:hover {
       animation-play-state: paused !important;
     }
 
-    /* Active OBS Canvas mode styles */
+    .marquee-content-block {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 10px;
+      flex-shrink: 0;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ticker-tag {
+      font-size: 0.65em;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background-color: var(--brand);
+      color: #522722;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+
+    .ticker-text {
+      letter-spacing: inherit;
+    }
+
+    /* Highlighted markup [ ] styling */
+    .ticker-highlight {
+      color: var(--highlight-color, #e11d48);
+      font-weight: 800;
+      display: inline-block;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .ticker-highlight.style-pill {
+      padding: 2px 7px;
+      margin: 0 2px;
+      border-radius: 4px;
+      border-width: 1px;
+      border-style: solid;
+      line-height: 1.1;
+    }
+
+    .ticker-highlight.style-underline {
+      border-bottom-width: 2px;
+      border-bottom-style: solid;
+      padding-bottom: 1px;
+    }
+
+    .ticker-separator {
+      opacity: 0.75;
+      font-size: 0.85em;
+      margin: 0 6px;
+      user-select: none;
+    }
+
+    @keyframes marquee-scroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes marquee-scroll-reverse {
+      0% {
+        transform: translateX(-50%);
+      }
+      100% {
+        transform: translateX(0%);
+      }
+    }
+
+    /* OBS Mode Active Styles */
     body.obs-mode {
       background: transparent !important;
     }
 
     body.obs-mode .app-header,
     body.obs-mode .sidebar,
-    body.obs-mode .workspace-toolbar {
+    body.obs-mode .workspace-toolbar,
+    body.obs-mode .mock-stream-content {
       display: none !important;
     }
 
@@ -584,7 +1185,7 @@
       height: 100vh;
       z-index: 9999;
       background: transparent !important;
-      display: block !important;
+      display: flex !important;
     }
 
     body.obs-mode .virtual-screen {
@@ -594,7 +1195,8 @@
       height: 100vh;
       border: none !important;
       border-radius: 0 !important;
-      background-color: transparent;
+      background-color: transparent !important;
+      background-image: none !important;
       box-shadow: none !important;
       max-width: none !important;
       aspect-ratio: auto !important;
@@ -604,83 +1206,79 @@
       background-color: #00b140 !important;
     }
 
-    /* Floating exit button */
+    /* Exit OBS floating button */
     .exit-obs-mode-btn {
       position: fixed;
       bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(100px);
+      transform: translateX(-50%) translateY(120px);
       z-index: 100000;
       opacity: 0;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
     }
 
-    body.obs-mode:hover .exit-obs-mode-btn {
+    body.obs-mode:hover .exit-obs-mode-btn,
+    .exit-obs-mode-btn:focus-visible {
       transform: translateX(-50%) translateY(0);
       opacity: 1;
     }
 
-    /* Floating escape indicators */
+    /* Toast indicator for OBS mode */
     .obs-indicator-toast {
-      position: absolute;
+      position: fixed;
       top: 20px;
       left: 50%;
       transform: translateX(-50%);
-      background-color: rgba(15, 17, 21, 0.95);
+      background-color: #fff9f8;
       border: 1px solid var(--border);
-      padding: 8px 16px;
+      padding: 10px 20px;
       border-radius: 30px;
       font-size: 0.85rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text);
       display: flex;
       align-items: center;
-      gap: 8px;
-      box-shadow: var(--shadow);
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
       z-index: 100000;
       pointer-events: none;
-      animation: fadeInOut 5s forwards;
+      animation: fadeInOutToast 5s forwards;
     }
 
-    @keyframes fadeInOut {
-      0% { opacity: 0; transform: translate(-50%, -10px); }
+    @keyframes fadeInOutToast {
+      0% { opacity: 0; transform: translate(-50%, -15px); }
       10% { opacity: 1; transform: translate(-50%, 0); }
-      90% { opacity: 1; }
-      100% { opacity: 0; transform: translate(-50%, -10px); pointer-events: none; }
+      85% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -15px); pointer-events: none; }
     }
 
-    /* Setup Guide Card & Modal */
-    .setup-guide-card {
-      background-color: var(--bg-card);
+    /* Setup modal overlay */
+    .setup-modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: rgba(14, 17, 24, 0.85);
+      z-index: 99999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .setup-modal-card {
+      background-color: var(--bg-sidebar-light);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-top: auto;
+      max-width: 620px;
+      width: 100%;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .setup-steps {
-      list-style-type: none;
-      margin-top: 10px;
-    }
-
-    .setup-steps li {
-      font-size: 0.8rem;
-      line-height: 1.45;
-      margin-bottom: 8px;
-      color: var(--text-muted);
-      position: relative;
-      padding-left: 16px;
-    }
-
-    .setup-steps li::before {
-      content: "•";
-      color: var(--brand);
-      font-weight: bold;
-      font-size: 1.1rem;
-      position: absolute;
-      left: 4px;
-      top: -2px;
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
     }
   </style>
 </head>
@@ -689,227 +1287,548 @@
   <!-- App Header -->
   <header class="app-header" id="mainHeader">
     <div class="brand-title">
-      <span style="font-size: 1.5rem;">📣</span>
-      <div>
-        <span>This is a Scroll banner<sup style="font-size:0.5em; color: #fe2a94"> from myuu</sup></span>
-        <span style="font-size: 0.75rem; display: block; color: var(--text-muted); font-weight: normal;">Just a quick Scroller banner. Boredom struck</span>
+      <span class="brand-title-icon">📢</span>
+      <div class="brand-title-text">
+        <h1>This is a Scrolling Banner <sup>from myuu</sup></h1>
+        <span>Custom marquee &amp; ticker overlay for your stream</span>
       </div>
-      <span class="badge">V1.0</span>
+      <span class="badge">Ver 1.1</span>
     </div>
     <div class="header-actions">
-      <button class="btn btn-secondary" onclick="toggleSetupModal()">
-        <span>⚙️</span> OBS Setup Guide
+      <button class="btn btn-secondary" onclick="downloadAsHtml()" title="Download standalone HTML with your customized settings baked in">
+        <span>📥</span> Download .HTML
       </button>
-      <button class="btn btn-primary" onclick="enterObsMode()">
+      <button class="btn btn-secondary" onclick="toggleSetupModal()">
+        <span>⚙️</span> Setup Guide
+      </button>
+      <button class="btn btn-primary" id="obsModeBtn" onclick="enterObsMode()">
         <span>🖥️</span> Enter OBS Overlay Mode
       </button>
     </div>
   </header>
 
-  <!-- App Body Layout -->
+  <!-- App Main Body -->
   <div class="app-body">
-    <!-- Configuration Sidebar -->
+    <!-- Configurator Sidebar -->
     <aside class="sidebar" id="controlSidebar">
-      <div class="sidebar-header">
-        <h2>🛠️ Ticker Configurator</h2>
-        <span style="font-size: 0.75rem; color: var(--text-muted)">Live Preview</span>
+
+      <!-- Section 1: Banner Content -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">
+          <span class="title-left"><span>✍️</span> Banner Content</span>
+        </div>
+
+        <div class="control-row">
+          <label>Content Mode</label>
+          <div class="segmented-control" id="contentModeControl">
+            <div class="segmented-item active" onclick="setContentMode('simple')">Simple Text</div>
+            <div class="segmented-item" onclick="setContentMode('multi')">Multi-Message Ticker</div>
+          </div>
+        </div>
+
+        <!-- Simple Text Mode Input -->
+        <div id="simpleModeContainer" style="display: block;">
+          <div class="control-row">
+            <div class="textarea-resize-hint">
+              <label for="bannerText" style="margin-bottom: 0;">Scrolling Text Content</label>
+              <span class="drag-hint-badge" title="You can drag the bottom-right corner of this box to resize it">↕ Draggable Size</span>
+            </div>
+            <div class="textarea-container">
+              <textarea id="bannerText" rows="4" oninput="updateBannerSimpleText(this.value)" placeholder="Enter your stream announcement, schedule, or shoutouts here...">				Welcome to the stream! [Cozy vibes only]
+				Follow &amp; subscribe to join our [friendly community]!
+				Don't forget to [stay hydrated] and take stretch breaks!
+				Next stream: [Tomorrow 7:00 PM EST]
+				</textarea>
+            </div>
+            <div class="label-desc" style="margin-top: 4px;">💡 Wrap text in <strong>[brackets]</strong> to highlight it in a custom color! (e.g. <code>[Special Notice]</code>). Press Enter to split into multiple sentences.</div>
+          </div>
+        </div>
+
+        <!-- Multi-Message Ticker Mode Input -->
+        <div id="multiModeContainer" style="display: none;">
+          <div class="control-row">
+            <label>Add New Ticker Message</label>
+            <div style="display: flex; gap: 6px; margin-bottom: 6px;">
+              <input type="text" id="newMsgBadge" placeholder="Tag (e.g. LIVE)" style="width: 100px; text-transform: uppercase;">
+              <input type="text" id="newMsgText" placeholder="Enter message text...">
+              <button class="btn btn-primary btn-sm" onclick="addNewMessageItem()">
+                <span>＋</span> Add
+              </button>
+            </div>
+            <div class="label-desc">Create distinct items with badges like [ALERT], [SCHEDULE], [RULES]</div>
+          </div>
+
+          <div class="control-row">
+            <label>Active Ticker Items (<span id="msgCountLabel">4</span>)</label>
+            <div class="message-items-list" id="messageItemsList">
+        <div class="message-item-card">
+          <span class="message-item-badge">WELCOME</span>
+          <span class="message-item-text" title="Welcome to the stream! Grab a [cozy cup of tea] and relax~">Welcome to the stream! Grab a [cozy cup of tea] and relax~</span>
+          <button class="message-item-delete" onclick="deleteMessageItem(0)" title="Remove message">✕</button>
+        </div>
+      
+        <div class="message-item-card">
+          <span class="message-item-badge">SCHEDULE</span>
+          <span class="message-item-text" title="Streaming [Mon / Wed / Fri] at 7:00 PM EST">Streaming [Mon / Wed / Fri] at 7:00 PM EST</span>
+          <button class="message-item-delete" onclick="deleteMessageItem(1)" title="Remove message">✕</button>
+        </div>
+      
+        <div class="message-item-card">
+          <span class="message-item-badge">DISCORD</span>
+          <span class="message-item-text" title="Join our friendly Discord community with [!discord] in chat">Join our friendly Discord community with [!discord] in chat</span>
+          <button class="message-item-delete" onclick="deleteMessageItem(2)" title="Remove message">✕</button>
+        </div>
+      
+        <div class="message-item-card">
+          <span class="message-item-badge">GOAL</span>
+          <span class="message-item-text" title="Follower Goal: [840 / 1,000] cozy members!">Follower Goal: [840 / 1,000] cozy members!</span>
+          <button class="message-item-delete" onclick="deleteMessageItem(3)" title="Remove message">✕</button>
+        </div>
+      </div>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="separatorSelect">Item Separator Symbol</label>
+          <div style="display: flex; gap: 8px;">
+            <select id="separatorSelect" onchange="updateSeparator(this.value)" style="flex: 1;">
+              <option value="✦">✦ Cozy Sparkle (✦)</option>
+              <option value="★">★ Star (★)</option>
+              <option value="🌸">🌸 Cherry Blossom (🌸)</option>
+              <option value="☕">☕ Cozy Coffee (☕)</option>
+              <option value="🎀">🎀 Cute Ribbon (🎀)</option>
+              <option value="●">● Clean Bullet (●)</option>
+              <option value="|">| Vertical Divider (|)</option>
+              <option value="custom">✎ Custom Symbol...</option>
+            </select>
+            <input type="text" id="customSeparatorInput" value="✦" style="width: 65px; display: none; text-align: center;" oninput="updateCustomSeparator(this.value)">
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label>Prefix Header Badge</label>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <input type="text" id="prefixIcon" value="📢" style="width: 48px; text-align: center; font-size: 1.1rem;" oninput="updatePrefixBadge()">
+            <input type="text" id="prefixText" value="LIVE UPDATES" style="flex: 1;" oninput="updatePrefixBadge()">
+            <label class="switch" title="Toggle Prefix Badge visibility" style="margin-bottom: 0;">
+              <input type="checkbox" id="prefixToggle" checked="" onchange="togglePrefix(this.checked)">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
       </div>
 
-      <!-- Marquee Content Configuration -->
-      <section class="control-group">
-        <div class="control-group-title">
-          <span>Marquee Content</span>
-          <span>✍️</span>
+      <!-- Section 2: Banner Layout & Positioning -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">
+          <span class="title-left"><span>📐</span> Layout &amp; Position</span>
         </div>
-        <div class="control-row">
-          <label for="accentLabel">Accent Header / Title</label>
-          <input type="text" id="accentLabel" value="NEWS FLASH" oninput="updateTickerContent()" placeholder="e.g., RECENT SUBS">
-        </div>
-        <div class="control-row">
-          <label for="tickerMessages">Scrolling Headlines (One per line)</label>
-          <textarea id="tickerMessages" rows="5" oninput="updateTickerContent()" placeholder="Use [brackets] for high-intensity glowing highlights! e.g., Thanks to [StreamLord] for the $50 Tip!"></textarea>
-        </div>
-        <div class="control-row">
-          <label for="messageSeparator">Headline Separator Icon</label>
-          <select id="messageSeparator" onchange="updateTickerContent()">
-            <option value="★">★ Star</option>
-            <option value="❄️">❄️ Snowflake</option>
-            <option value="🔥">🔥 Hot Fire</option>
-            <option value="⚡">⚡ Lightning Bolt</option>
-            <option value="🎄">🎄 Christmas Tree</option>
-            <option value="•">• Simple Bullet</option>
-          </select>
-        </div>
-      </section>
 
-      <!-- Layout & Position Configuration -->
-      <section class="control-group">
-        <div class="control-group-title">
-          <span>Layout & Position</span>
-          <span>📐</span>
-        </div>
         <div class="control-row">
-          <label for="tickerPosition">Screen Edge Alignment</label>
-          <select id="tickerPosition" onchange="updateTickerLayout()">
-            <option value="top">Top Bar (Horizontal)</option>
-            <option value="bottom" selected>Bottom Bar (Horizontal)</option>
-            <option value="left">Left Sidebar (Vertical - For CJK letters)</option>
-            <option value="right">Right Sidebar (Vertical - For CJK letters)</option>
-          </select>
-        </div>
-        <div class="control-row">
-          <label for="tickerSpeedSlider">Scrolling Speed</label>
-          <div class="range-container">
-            <input type="range" id="tickerSpeedSlider" min="5" max="80" step="5" value="35" oninput="updateTickerSpeed(this.value)">
-            <span class="range-val" id="tickerSpeedVal">35s</span>
-          </div>
-        </div>
-        <div class="control-row">
-          <label for="tickerFontSize">Font Size</label>
-          <div class="range-container">
-            <input type="range" id="tickerFontSize" min="12" max="32" step="1" value="16" oninput="updateTickerFontSize(this.value)">
-            <span class="range-val" id="tickerFontSizeVal">16px</span>
-          </div>
-        </div>
-        <div class="control-row">
-          <label for="highlightSpacing">Highlight Spacing (Only works in horizontal)</label>
-          <div class="range-container">
-            <input type="range" id="highlightSpacing" min="0" max="40" step="1" value="8" oninput="updateHighlightSpacing(this.value)">
-            <span class="range-val" id="highlightSpacingVal">8px</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Typography & Color Styling -->
-      <section class="control-group">
-        <div class="control-group-title">
-          <span>Style & Typography</span>
-          <span>🎨</span>
-        </div>
-        <div class="control-row">
-          <label for="tickerFont">Font Style</label>
-          <select id="tickerFont" onchange="updateTickerStyles()">
-            <optgroup label="Readable Fonts">
-              <option value="'Inter', sans-serif" selected>Modern Clean (Inter)</option>
-              <option value="'Nunito', sans-serif">Soft & Warm (Nunito)</option>
-            </optgroup>
-            <optgroup label="Cute Fonts">
-              <option value="'Quicksand', sans-serif">Cute Rounded (Quicksand)</option>
-              <option value="'Fredoka', sans-serif">Playful Bubbly (Fredoka)</option>
-            </optgroup>
-            <optgroup label="Digital Fonts">
-              <option value="'Orbitron', monospace">Neon Sci-Fi (Orbitron)</option>
-              <option value="'Share Tech Mono', monospace">Digital LED (Tech Mono)</option>
-            </optgroup>
-			<optgroup label="CJK Fonts">
-              <option value="'Nanum Gothic', sans-serif">Nanum Gothic</option>
-			  <option value="'Gaegu', sans-serif">Gaegu</option>
-              <option value="'Hachi Maru Pop', sans-serif">Hachi Maru Pop</option>
-			  <option value="'Noto Sans JP', sans-serif">Noto Sans JP</option>
-            </optgroup>
+          <label for="positionPreset">Banner Placement</label>
+          <select id="positionPreset" onchange="updatePositionPreset(this.value)">
+            <option value="pos-bottom">Full Width Bottom Bar (Classic)</option>
+            <option value="pos-top">Full Width Top Bar</option>
+            <option value="pos-island-bottom">Floating Rounded Island (Bottom)</option>
+            <option value="pos-island-top">Floating Rounded Island (Top)</option>
+            <option value="pos-custom">Custom Y-Position Offset</option>
           </select>
         </div>
 
-        <div class="control-row">
-          <label>Theme Color Selection</label>
-          <div class="color-pickers-grid">
-            <div class="picker-item">
-              <span style="font-size: 0.75rem; color: var(--text-muted);">Text Color</span>
-              <div class="picker-row">
-                <input type="color" id="colorText" value="#ffffff" oninput="updateTickerStyles()">
-                <span id="colorTextHex">#ffffff</span>
-              </div>
-            </div>
-            <div class="picker-item">
-              <span style="font-size: 0.75rem; color: var(--text-muted);">Highlights</span>
-              <div class="picker-row">
-                <input type="color" id="colorHighlight" value="#ef4444" oninput="updateTickerStyles()">
-                <span id="colorHighlightHex">#ef4444</span>
-              </div>
-            </div>
-            <div class="picker-item">
-              <span style="font-size: 0.75rem; color: var(--text-muted);">Box Background</span>
-              <div class="picker-row">
-                <input type="color" id="colorBg" value="#161a22" oninput="updateTickerStyles()">
-                <span id="colorBgHex">#161a22</span>
-              </div>
-            </div>
-            <div class="picker-item">
-              <span style="font-size: 0.75rem; color: var(--text-muted);">Glowing Border</span>
-              <div class="picker-row">
-                <input type="color" id="colorBorder" value="#ef4444" oninput="updateTickerStyles()">
-                <span id="colorBorderHex">#ef4444</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="control-row">
-          <label for="tickerBgOpacity">Backplate Transparency</label>
+        <div class="control-row" id="customYRow" style="display: none;">
+          <label for="customY">Vertical Position (Y Offset)</label>
           <div class="range-container">
-            <input type="range" id="tickerBgOpacity" min="0" max="100" step="5" value="85" oninput="updateTickerStyles()">
-            <span class="range-val" id="tickerBgOpacityVal">85%</span>
+            <input type="range" id="customY" min="0" max="92" step="1" value="85" oninput="updateCustomY(this.value)">
+            <span class="range-val" id="customYVal">85%</span>
           </div>
         </div>
 
         <div class="control-row">
-          <label for="tickerGlow">Neon Glow Intensity</label>
+          <label for="bannerHeight">Banner Height (↕ Draggable)</label>
           <div class="range-container">
-            <input type="range" id="tickerGlow" min="0" max="25" step="1" value="5" oninput="updateTickerStyles()">
-            <span class="range-val" id="tickerGlowVal">5px</span>
+            <input type="range" id="bannerHeight" min="30" max="100" step="2" value="48" oninput="updateBannerHeight(this.value)">
+            <span class="range-val" id="bannerHeightVal">48px</span>
           </div>
         </div>
 
         <div class="control-row">
-          <label for="tickerBorderWidth">Border Thickness</label>
+          <label for="bannerWidth">Banner Width (↔ Draggable)</label>
           <div class="range-container">
-            <input type="range" id="tickerBorderWidth" min="0" max="6" step="1" value="2" oninput="updateTickerStyles()">
-            <span class="range-val" id="tickerBorderWidthVal">2px</span>
+            <input type="range" id="bannerWidth" min="40" max="100" step="1" value="100" oninput="updateBannerWidth(this.value)">
+            <span class="range-val" id="bannerWidthVal">100%</span>
+          </div>
+          <div class="label-desc" style="color: var(--text-muted); margin-top: 4px;">💡 Hover over the banner in the preview to drag height, width, font size, or position!</div>
+        </div>
+
+        <div class="control-row">
+          <label for="borderRadius">Corner Roundness</label>
+          <div class="range-container">
+            <input type="range" id="borderRadius" min="0" max="40" step="2" value="12" oninput="updateBorderRadius(this.value)">
+            <span class="range-val" id="borderRadiusVal">12px</span>
           </div>
         </div>
-      </section>
 
-      <!-- Quick OBS Guide inside sidebar -->
-      <div class="setup-guide-card">
-        <span style="font-size: 0.7em">It should work for OBS Studio & XSplit.<br>
-        But if it doesn't work, then let me know!</span>
+        <div class="control-row">
+          <label for="bannerOpacity">Background Opacity</label>
+          <div class="range-container">
+            <input type="range" id="bannerOpacity" min="20" max="100" step="5" value="95" oninput="updateBannerOpacity(this.value)">
+            <span class="range-val" id="bannerOpacityVal">95%</span>
+          </div>
+        </div>
+
+
+
+        <div class="toggle-row">
+          <div>
+            <strong>Drop Shadow</strong>
+            <div style="font-size: 0.72rem; color: var(--text-muted)">Depth glow below banner</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="shadowToggle" checked="" onchange="updateShadow(this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Section 3: Typography & Speed -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">
+          <span class="title-left"><span>🔤</span> Typography &amp; Motion</span>
+        </div>
+
+        <div class="control-row">
+          <label for="fontFamily">Font Family</label>
+          <select id="fontFamily" onchange="updateFontFamily(this.value)">
+            <option value="'Google Sans Code', monospace, sans-serif">Google Sans Code (Monospace)</option>
+            <option value="'Quicksand', sans-serif">Quicksand (Cute &amp; Friendly)</option>
+            <option value="'Fredoka', sans-serif">Fredoka (Soft Rounded)</option>
+            <option value="'Chewy', cursive, sans-serif">Chewy (Playful)</option>
+            <option value="'Sniglet', cursive, sans-serif">Sniglet (Sweet &amp; Round)</option>
+            <option value="'Nunito', sans-serif">Nunito (Clean &amp; Modern)</option>
+            <option value="'Orbitron', sans-serif">Orbitron (Sci-Fi / Gaming)</option>
+            <option value="'Share Tech Mono', monospace">Share Tech Mono (Retro Terminal)</option>
+            <option value="'Inter', sans-serif">Inter (Standard Neutral)</option>
+          </select>
+        </div>
+
+        <div class="control-row">
+          <label for="fontSize">Font Size</label>
+          <div class="range-container">
+            <input type="range" id="fontSize" min="14" max="36" step="1" value="18" oninput="updateFontSize(this.value)">
+            <span class="range-val" id="fontSizeVal">14px</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="fontWeight">Font Weight</label>
+          <select id="fontWeight" onchange="updateFontWeight(this.value)">
+            <option value="500">Regular (500)</option>
+            <option value="600">Semi-Bold (600)</option>
+            <option value="700" selected="">Bold (700)</option>
+            <option value="800">Extra-Bold (800)</option>
+          </select>
+        </div>
+
+        <div class="control-row">
+          <label for="letterSpacing">Letter Spacing</label>
+          <div class="range-container">
+            <input type="range" id="letterSpacing" min="0" max="6" step="0.5" value="1" oninput="updateLetterSpacing(this.value)">
+            <span class="range-val" id="letterSpacingVal">1px</span>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label for="scrollSpeed">Scroll Speed (Duration)</label>
+          <div class="range-container">
+            <input type="range" id="scrollSpeed" min="8" max="60" step="2" value="25" oninput="updateScrollSpeed(this.value)">
+            <span class="range-val" id="scrollSpeedVal">25s</span>
+          </div>
+          <div class="label-desc">Lower seconds = faster marquee speed</div>
+        </div>
+
+        <div class="control-row">
+          <label for="scrollDirection">Scroll Direction</label>
+          <select id="scrollDirection" onchange="updateScrollDirection(this.value)">
+            <option value="normal">Right to Left (Standard Marquee)</option>
+            <option value="reverse">Left to Right (Reverse)</option>
+          </select>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <strong>Pause on Mouse Hover</strong>
+            <div style="font-size: 0.72rem; color: var(--text-muted)">Convenient for reading long notes</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="pauseOnHoverToggle" checked="" onchange="updatePauseOnHover(this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Section 4: Color Themes & Custom Palette -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">
+          <span class="title-left"><span>🎨</span> Color Presets &amp; Style</span>
+        </div>
+
+        <div class="control-row">
+          <label>Preset Themes</label>
+          <div class="palette-grid">
+            <button class="palette-btn active" data-preset="peach" onclick="applyColorPreset('peach')">
+              <div class="palette-colors">
+                <span class="color-dot" style="background-color: #fff4f3; border: 1px solid #bc8984;"></span>
+                <span class="color-dot" style="background-color: #ffa5a5;"></span>
+                <span class="color-dot" style="background-color: #c96353;"></span>
+                <span class="color-dot" style="background-color: #b32813;"></span>
+              </div>
+              <span class="palette-label">Cozy Peach Milk</span>
+            </button>
+            <button class="palette-btn" data-preset="matcha" onclick="applyColorPreset('matcha')">
+              <div class="palette-colors">
+                <span class="color-dot" style="background-color: #f2f9f4; border: 1px solid #84b896;"></span>
+                <span class="color-dot" style="background-color: #a7f3d0;"></span>
+                <span class="color-dot" style="background-color: #1b4d3e;"></span>
+                <span class="color-dot" style="background-color: #047857;"></span>
+              </div>
+              <span class="palette-label">Matcha Cream</span>
+            </button>
+            <button class="palette-btn" data-preset="lavender" onclick="applyColorPreset('lavender')">
+              <div class="palette-colors">
+                <span class="color-dot" style="background-color: #faf5ff; border: 1px solid #c084fc;"></span>
+                <span class="color-dot" style="background-color: #e9d5ff;"></span>
+                <span class="color-dot" style="background-color: #581c87;"></span>
+                <span class="color-dot" style="background-color: #9333ea;"></span>
+              </div>
+              <span class="palette-label">Lavender Dreams</span>
+            </button>
+            <button class="palette-btn" data-preset="cyber" onclick="applyColorPreset('cyber')">
+              <div class="palette-colors">
+                <span class="color-dot" style="background-color: #0e1118; border: 1px solid #06b6d4;"></span>
+                <span class="color-dot" style="background-color: #ec4899;"></span>
+                <span class="color-dot" style="background-color: #06b6d4;"></span>
+                <span class="color-dot" style="background-color: #f43f5e;"></span>
+              </div>
+              <span class="palette-label">Cyber Neon</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-row" style="margin-top: 14px;">
+          <label>Custom Color Swatches</label>
+          <div class="custom-swatches-grid">
+            <div class="swatch-item">
+              <div class="color-picker-wrapper" title="Banner Background Color">
+                <div class="color-picker-preview" id="previewBgColor" style="background-color: rgb(255, 244, 243);"></div>
+                <input type="color" id="bannerBgColor" value="#fff4f3" oninput="updateColorProperty('bannerBgColor', this.value)">
+              </div>
+              <span>Banner Bg</span>
+            </div>
+
+            <div class="swatch-item">
+              <div class="color-picker-wrapper" title="Text Color">
+                <div class="color-picker-preview" id="previewTextColor" style="background-color: rgb(201, 99, 83);"></div>
+                <input type="color" id="bannerTextColor" value="#c96353" oninput="updateColorProperty('bannerTextColor', this.value)">
+              </div>
+              <span>Text</span>
+            </div>
+
+            <div class="swatch-item">
+              <div class="color-picker-wrapper" title="Border &amp; Accent Color">
+                <div class="color-picker-preview" id="previewBorderColor" style="background-color: rgb(188, 137, 132);"></div>
+                <input type="color" id="bannerBorderColor" value="#bc8984" oninput="updateColorProperty('bannerBorderColor', this.value)">
+              </div>
+              <span>Border</span>
+            </div>
+
+            <div class="swatch-item">
+              <div class="color-picker-wrapper" title="Prefix Badge Background">
+                <div class="color-picker-preview" id="previewBadgeBg" style="background-color: rgb(255, 165, 165);"></div>
+                <input type="color" id="badgeBgColor" value="#ffa5a5" oninput="updateColorProperty('badgeBgColor', this.value)">
+              </div>
+              <span>Badge Bg</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-row" style="margin-top: 14px;">
+          <div style="display: flex; gap: 8px;">
+            <div style="flex: 1;">
+              <label for="badgeTextColor">Badge Text Color</label>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <input type="color" id="badgeTextColor" value="#522722" oninput="updateColorProperty('badgeTextColor', this.value)" style="width: 44px; height: 32px; padding: 2px; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; background: none;">
+                <span class="range-val" id="badgeTextColorHex" style="font-family: monospace; font-size: 0.8rem;">#522722</span>
+              </div>
+            </div>
+            <div style="flex: 1;">
+              <label for="separatorColor">Separator Color</label>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <input type="color" id="separatorColor" value="#b32813" oninput="updateColorProperty('separatorColor', this.value)" style="width: 44px; height: 32px; padding: 2px; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; background: none;">
+                <span class="range-val" id="separatorColorHex" style="font-family: monospace; font-size: 0.8rem;">#b32813</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-row" style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border-light);">
+          <div style="display: flex; gap: 8px;">
+            <div style="flex: 1;">
+              <label for="highlightColor">Markup [ ] Color</label>
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <input type="color" id="highlightColor" value="#e11d48" oninput="updateColorProperty('highlightColor', this.value)" style="width: 44px; height: 32px; padding: 2px; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; background: none;">
+                <span class="range-val" id="highlightColorHex" style="font-family: monospace; font-size: 0.8rem;">#e11d48</span>
+              </div>
+            </div>
+            <div style="flex: 1;">
+              <label for="highlightStyle">Highlight Style</label>
+              <select id="highlightStyle" onchange="updateHighlightStyle(this.value)">
+                <option value="color" selected="">Colored Text</option>
+                <option value="pill">Soft Pill Badge</option>
+                <option value="underline">Accent Underline</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="toggle-row" style="margin-top: 10px; margin-bottom: 0;">
+          <div>
+            <strong>Keep [ ] Brackets</strong>
+            <div style="font-size: 0.72rem; color: var(--text-muted)">Display or hide the literal brackets</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="showBracketsToggle" onchange="toggleShowBrackets(this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Stream Setup Tip Box -->
+      <div class="setup-guide-container">
+        <strong>💡 Stream Setup Tip:</strong>
+        <ul class="setup-steps">
+          <li>Type your announcements or build multi-item tickers.</li>
+          <li>Clicking <b>Download .HTML</b> saves these exact settings directly into the file!</li>
+          <li>Add to OBS Studio as a <b>Browser Source</b> (1920x1080) for instant, clean transparency.</li>
+          <li>Works seamlessly with Twitch, YouTube, Kick, &amp; Kick streaming.</li>
+		  <li> But if it doesn't work, then let me know!. I'll do more, if I got bored </li>
+        </ul>
+      </div>
     </aside>
 
-    <!-- Workspace Preview area -->
+    <!-- Workspace Screen & Live Preview -->
     <main class="main-workspace">
+      <!-- Workspace Toolbar -->
       <div class="workspace-toolbar">
         <div class="toolbar-title">
-          <span>🖥️</span> Live Stream Screen Preview Area
+          <span>🖥️</span> Live Stream Preview Area
         </div>
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <span style="font-size: 0.8rem; color: var(--text-muted);">Monitor Backdrop:</span>
-          <div class="bg-selector-grid" style="display: flex; gap: 8px; align-items: center;">
-            <div class="bg-option bg-dark active" title="Dark Room" onclick="changeScreenBg('dark')"></div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span style="font-size: 0.78rem; color: var(--text-muted);">Backdrop:</span>
+          <div class="bg-selector-grid">
+            <div class="bg-option bg-dark active" title="Dark Room Screen" onclick="changeScreenBg('dark')"></div>
             <div class="bg-option bg-greenscreen" title="Green Screen (Chroma)" onclick="changeScreenBg('greenscreen')"></div>
-            <div class="bg-custom-wrapper" style="position: relative; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: pointer;" title="Custom Hex Background Color">
-              <input type="color" id="bgCustomColor" value="#0c0d0f" oninput="changeScreenBg('custom', this.value)" style="position: absolute; width: 150%; height: 150%; cursor: pointer; border: none; padding: 0; background: none;">
+            <div class="bg-custom-wrapper" id="bgCustomWrapper" style="position: relative; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease;" title="Custom Hex Background Color">
+              <input type="color" id="bgCustomColor" value="#0c0d0f" oninput="changeScreenBg('custom', this.value)" style="position: absolute; width: 160%; height: 160%; cursor: pointer; border: none; padding: 0; background: none; outline: none;">
             </div>
             <span style="font-size: 0.75rem; color: var(--text-muted); font-family: monospace;" id="bgCustomHex">#0c0d0f</span>
           </div>
+
+          <button class="btn btn-secondary btn-sm" onclick="quickSampleMessage()" title="Insert cozy stream sample messages">
+            <span>✨</span> Sample Text
+          </button>
         </div>
       </div>
 
-      <!-- Interactive Screen container -->
+      <!-- Preview Screen Frame -->
       <div class="screen-container">
         <div class="virtual-screen bg-dark" id="previewMonitor">
+          <!-- Mock background gamer/streamer aesthetic watermark -->
+          <div class="mock-stream-content">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5-9h10v2H7z"></path>
+            </svg>
+            <p>1920 × 1080 Live Stream Canvas</p>
+          </div>
 
-          <!-- Overlay Viewport containing the actual widget -->
+          <!-- The Rendered Banner Viewport -->
           <div class="overlay-viewport" id="overlayViewport">
-            <div class="ticker-bar position-bottom" id="tickerBar">
-              <!-- Label badge -->
-              <div class="ticker-badge" id="tickerBadge">NEWS FLASH</div>
-              
-              <!-- Track -->
-              <div class="ticker-track">
-                <!-- Content gets duplicated in JS to allow infinite looping marquee -->
-                <div class="ticker-content scroll-horizontal" id="tickerContent">
-                  <!-- Generated dynamic HTML -->
+            <!-- Dynamic Banner Container -->
+            <div class="stream-banner-wrapper pos-bottom" id="bannerWrapper">
+              <!-- Draggable Transform and Resize Bounding Box -->
+              <div class="banner-resize-box" id="bannerResizeBox">
+                <div class="banner-move-badge" id="bannerMoveBadge" title="Click &amp; Drag up/down to reposition banner">
+                  <span>⠿ Drag Position</span>
                 </div>
+                <!-- Resizing Handles -->
+                <div class="resize-handle handle-top" data-handle="top" title="Drag to adjust height"></div>
+                <div class="resize-handle handle-bottom" data-handle="bottom" title="Drag to adjust height"></div>
+                <div class="resize-handle handle-left" data-handle="left" title="Drag to adjust width"></div>
+                <div class="resize-handle handle-right" data-handle="right" title="Drag to adjust width"></div>
+                <div class="resize-handle handle-corner-tl" data-handle="corner-tl" title="Drag corner to scale height and font size"></div>
+                <div class="resize-handle handle-corner-tr" data-handle="corner-tr" title="Drag corner to scale height and font size"></div>
+                <div class="resize-handle handle-corner-bl" data-handle="corner-bl" title="Drag corner to scale height and font size"></div>
+                <div class="resize-handle handle-corner-br" data-handle="corner-br" title="Drag corner to scale height and font size"></div>
+                <div class="drag-dimension-tooltip" id="dragDimensionTooltip">Height: 48px | Width: 100% | Font: 14px</div>
+              </div>
+
+              <div class="stream-banner-bar" id="bannerBar" style="height: 48px; width: 100%; border-radius: 12px; border-color: rgb(188, 137, 132); background-color: rgba(255, 244, 243, 0.95); box-shadow: rgba(0, 0, 0, 0.4) 0px 8px 24px; font-family: &quot;Google Sans Code&quot;, monospace, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 1px; color: rgb(201, 99, 83);">
+                
+                <!-- Left Fixed Prefix Badge -->
+                <div class="banner-prefix-badge" id="bannerPrefixBadge" style="display: flex; background-color: rgb(255, 165, 165); color: rgb(82, 39, 34); border-top-left-radius: 10px; border-bottom-left-radius: 10px;">
+                  <span class="prefix-icon" id="renderedPrefixIcon">📢</span>
+                  <span id="renderedPrefixText">LIVE UPDATES</span>
+                </div>
+
+                <!-- Continuous Scrolling Marquee Track -->
+                <div class="marquee-container" id="marqueeContainer">
+                  <div class="marquee-track" id="marqueeTrack" style="animation-duration: 25s; animation-direction: reverse;">
+                    <!-- Segment 1 -->
+                    <div class="marquee-content-block" id="marqueeBlock1">
+            <div class="ticker-item">
+              <span class="ticker-text">Welcome to the stream! <span class="ticker-highlight" style="color: #e11d48;">Cozy vibes only</span></span>
+            </div>
+            <span class="ticker-separator" style="color: #b32813;">●</span>
+          
+            <div class="ticker-item">
+              <span class="ticker-text">Follow &amp; subscribe to join our <span class="ticker-highlight" style="color: #e11d48;">friendly community</span>!</span>
+            </div>
+            <span class="ticker-separator" style="color: #b32813;">●</span>
+          
+            <div class="ticker-item">
+              <span class="ticker-text">Don't forget to <span class="ticker-highlight" style="color: #e11d48;">stay hydrated</span> and take stretch breaks!</span>
+            </div>
+            <span class="ticker-separator" style="color: #b32813;">●</span>
+          
+            <div class="ticker-item">
+              <span class="ticker-text">Next stream: <span class="ticker-highlight" style="color: #e11d48;">Tomorrow 7:00 PM EST</span></span>
+            </div>
+            <span class="ticker-separator" style="color: #b32813;">●</span>
+          </div>
+                    <!-- Segment 2 (Duplicate for continuous seamless loop) -->
+                    <div class="marquee-content-block" id="marqueeBlock2" aria-hidden="true">
+            <div class="ticker-item">
+              <span class="ticker-text">Welcome to the stream! <span class="ticker-highlight" style="color: #e11d48;">Cozy vibes only</span></span>
+            </div>
+            <span class="ticker-separator" style="color: #b32813;">●</span>
+          
+            <div class="ticker-item">
+              <span class="ticker-text">Follow &amp; subscribe to join our <span class="ticker-highlight" style="color: #e11d48;">friendly community</span>!</span>
+            </div>
+            <span class="ticker-separator" style="color: #b32813;">●</span>
+          
+            <div class="ticker-item">
+              <span class="ticker-text">Don't forget to <span class="ticker-highlight" style="color: #e11d48;">stay hydrated</span> and take stretch breaks!</span>
+            </div>
+            <span class="ticker-separator" style="color: #b32813;">●</span>
+          
+            <div class="ticker-item">
+              <span class="ticker-text">Next stream: <span class="ticker-highlight" style="color: #e11d48;">Tomorrow 7:00 PM EST</span></span>
+            </div>
+            <span class="ticker-separator" style="color: #b32813;">●</span>
+          </div>
+                  </div>
+                </div>
+
               </div>
             </div>
           </div>
@@ -918,63 +1837,146 @@
     </main>
   </div>
 
-  <!-- Exit overlay mode button (hover) -->
+  <!-- OBS Overlay Mode Floating Exit Button -->
   <button class="btn btn-primary exit-obs-mode-btn" onclick="exitObsMode()">
     <span>🚪</span> Exit Overlay Mode (or Press ESC)
   </button>
 
-  <!-- OBS Detailed Guide Modal -->
-  <div id="setupModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.85); z-index:99999; align-items:center; justify-content:center; padding: 20px;">
-    <div style="background-color: var(--bg-sidebar); border: 1px solid var(--border); border-radius: var(--radius); max-width: 600px; width:100%; box-shadow: var(--shadow); overflow:hidden;">
-      <div style="padding: 20px; border-bottom: 1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
-        <h2 style="margin:0; font-size:1.2rem; color:white;">📣 This is a Scroller Setup</h2>
-        <button onclick="toggleSetupModal()" style="background:none; border:none; color:var(--text-muted); font-size:1.5rem; cursor:pointer;">&times;</button>
+  <!-- Setup Modal Guide -->
+  <div class="setup-modal-overlay" id="setupModal">
+    <div class="setup-modal-card">
+      <div style="padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="margin: 0; font-size: 1.15rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px; font-family: var(--font-header);">
+          <span>📢</span> Adding Scrolling Banner to OBS Studio
+        </h2>
+        <button onclick="toggleSetupModal()" style="background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; line-height: 1;">×</button>
       </div>
-      <div style="padding: 20px; overflow-y:auto; max-height: 70vh;">
-        <ol class="setup-steps" style="font-size: 0.9rem;">
-          <li style="margin-bottom: 12px;"><strong>Download/Save this HTML file</strong> locally onto your streaming computer.</li>
-          <li style="margin-bottom: 12px;">Open OBS Studio and head to your desired scene.</li>
-          <li style="margin-bottom: 12px;">Under **Sources**, click **`+`** and select **`Browser`**. Name it "Stream Announcement Marquee".</li>
-          <li style="margin-bottom: 12px;">Check the **"Local file"** checkbox and browse to select this HTML file.</li>
-          <li style="margin-bottom: 12px;">Set both **Width** to <code>1920</code> and **Height** to <code>1080</code> (or your stream's canvas size). This allows full bleed edge-to-edge alignment!</li>
-          <li style="margin-bottom: 12px;">If you want to edit messages or color palettes directly inside OBS: right-click your browser source inside OBS and select **"Interact"**!</li>
+      <div style="padding: 20px 22px; overflow-y: auto; max-height: 70vh;">
+        <ol class="setup-steps">
+          <li><strong>Configure Your Banner</strong>: Customize your text, speed, typography, colors, and positioning in the left sidebar.</li>
+          <li><strong>Download the HTML</strong>: Click the <code>📥 Download .HTML</code> button. All your custom styles and messages are automatically baked into the saved file!</li>
+          <li><strong>Add to OBS Studio</strong>:
+            <ul style="margin: 8px 0; padding-left: 20px; list-style-type: disc;">
+              <li>In your OBS Scene, click <code>+</code> under Sources and choose <strong>Browser</strong>.</li>
+              <li>Check the <strong>"Local file"</strong> checkbox.</li>
+              <li>Click "Browse" and select your downloaded <code>scrolling_banner_overlay.html</code> file.</li>
+              <li>Set Width to <code>1920</code> and Height to <code>1080</code> (or matching your OBS canvas).</li>
+              <li>Check "Shutdown source when not visible" and "Refresh browser when scene becomes active" if desired.</li>
+            </ul>
+          </li>
+          <li><strong>Transparent Mode Included</strong>: When added as a browser source or opened in OBS overlay mode, the background outside the banner is 100% transparent—zero chroma keying needed!</li>
         </ol>
+        <div style="background-color: var(--bg-card); padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 0.8rem; margin-top: 14px;">
+          <strong>💡 Pro Tip:</strong>
+          <ul class="setup-steps" style="margin-top: 6px;">
+            <li>Need to update your message live on stream? Right-click the Browser source in OBS, choose <code>"Interact"</code>, and tweak the text!</li>
+            <li>You can also click <code>"🖥️ Enter OBS Overlay Mode"</code> in your browser and use Window Capture if you prefer!</li>
+          </ul>
+        </div>
       </div>
-      <div style="padding: 16px 20px; border-top: 1px solid var(--border); display:flex; justify-content:flex-end;">
+      <div style="padding: 14px 22px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end;">
         <button class="btn btn-secondary" onclick="toggleSetupModal()">Close Guide</button>
       </div>
     </div>
   </div>
 
   <script>
-    // State management
-    let state = {
-      accentText: "NEWS FLASH",
-      headlines: [
-        "Welcome to the [COZY HOLIDAY] Stream! 🎄 Have a cup of hot chocolate and enjoy the music!",
-        "Recent subscriber: [EpicStreamGamer] has joined the family! Let's go!",
-        "Donation Goal: [$120 / $500] raised for charity this month. Thank you so much! 🎁",
-        "Join our Discord community: [discord.gg/streamticker] for weekly games!"
-      ],
-      separator: "★",
-      position: "bottom",
-      speed: 35,
-      fontSize: 16,
-      fontFamily: "'Inter', sans-serif",
-      colorText: "#ffffff",
-      colorHighlight: "#ef4444",
-      colorBg: "#161a22",
-      colorBorder: "#ef4444",
-      bgOpacity: 85,
-      glow: 5,
-      borderWidth: 2,
-      highlightSpacing: 8
+    // Color Theme Presets
+    const THEME_PRESETS = {
+      peach: {
+        bannerBgColor: '#fff4f3',
+        bannerTextColor: '#c96353',
+        bannerBorderColor: '#bc8984',
+        badgeBgColor: '#ffa5a5',
+        badgeTextColor: '#522722',
+        separatorColor: '#b32813',
+        highlightColor: '#e11d48'
+      },
+      matcha: {
+        bannerBgColor: '#f2f9f4',
+        bannerTextColor: '#1b4d3e',
+        bannerBorderColor: '#84b896',
+        badgeBgColor: '#a7f3d0',
+        badgeTextColor: '#064e3b',
+        separatorColor: '#047857',
+        highlightColor: '#059669'
+      },
+      lavender: {
+        bannerBgColor: '#faf5ff',
+        bannerTextColor: '#581c87',
+        bannerBorderColor: '#c084fc',
+        badgeBgColor: '#e9d5ff',
+        badgeTextColor: '#3b0764',
+        separatorColor: '#9333ea',
+        highlightColor: '#9333ea'
+      },
+      cyber: {
+        bannerBgColor: '#0e1118',
+        bannerTextColor: '#06b6d4',
+        bannerBorderColor: '#06b6d4',
+        badgeBgColor: '#ec4899',
+        badgeTextColor: '#ffffff',
+        separatorColor: '#f43f5e',
+        highlightColor: '#f43f5e'
+      }
     };
 
-    // ==========================================
-    // PERSISTENCE (COOKIES & LOCALSTORAGE)
-    // ==========================================
-    const STORAGE_KEY = 'streamticker_obs_setup';
+    // Main Application State (Bakes automatically on download)
+    let state = {
+  "preset": "peach",
+  "contentMode": "simple",
+  "simpleText": "Welcome to the stream! [Cozy vibes only]\nFollow & subscribe to join our [friendly community]!\nDon't forget to [stay hydrated] and take stretch breaks!\nNext stream: [Tomorrow 7:00 PM EST]",
+  "multiItems": [
+    {
+      "badge": "WELCOME",
+      "text": "Welcome to the stream! Grab a [cozy cup of tea] and relax~"
+    },
+    {
+      "badge": "SCHEDULE",
+      "text": "Streaming [Mon / Wed / Fri] at 7:00 PM EST"
+    },
+    {
+      "badge": "DISCORD",
+      "text": "Join our friendly Discord community with [!discord] in chat"
+    },
+    {
+      "badge": "GOAL",
+      "text": "Follower Goal: [840 / 1,000] cozy members!"
+    }
+  ],
+  "separator": "●",
+  "customSeparator": "✦",
+  "prefixEnabled": true,
+  "prefixIcon": "📢",
+  "prefixText": "LIVE UPDATES",
+  "positionPreset": "pos-bottom",
+  "customY": 85,
+  "bannerHeight": 48,
+  "bannerWidth": 100,
+  "borderRadius": 12,
+  "bannerOpacity": 95,
+  "dropShadow": true,
+  "fontFamily": "'Google Sans Code', monospace, sans-serif",
+  "fontSize": 14,
+  "fontWeight": "700",
+  "letterSpacing": 1,
+  "scrollSpeed": 25,
+  "scrollDirection": "reverse",
+  "pauseOnHover": false,
+  "bannerBgColor": "#fff4f3",
+  "bannerTextColor": "#c96353",
+  "bannerBorderColor": "#bc8984",
+  "badgeBgColor": "#ffa5a5",
+  "badgeTextColor": "#522722",
+  "separatorColor": "#b32813",
+  "highlightColor": "#e11d48",
+  "highlightStyle": "color",
+  "showHighlightBrackets": false,
+  "screenBg": "dark",
+  "fileId": "file_5anpey4ee"
+};
+
+    const STORAGE_KEY = 'scrolling_banner_setup_' + (state.fileId || 'default');
 
     function saveSetup() {
       try {
@@ -1014,280 +2016,735 @@
       }
     }
 
+    // Synchronize UI inputs with state object
     function syncUIFromState() {
-      if (document.getElementById('accentLabel')) {
-        document.getElementById('accentLabel').value = state.accentText;
-      }
-      if (document.getElementById('tickerMessages')) {
-        document.getElementById('tickerMessages').value = state.headlines.join('\n');
-      }
-      if (document.getElementById('messageSeparator')) {
-        document.getElementById('messageSeparator').value = state.separator;
-      }
-      if (document.getElementById('tickerPosition')) {
-        document.getElementById('tickerPosition').value = state.position;
-      }
-      if (document.getElementById('tickerSpeedSlider')) {
-        document.getElementById('tickerSpeedSlider').value = state.speed;
-        document.getElementById('tickerSpeedVal').textContent = state.speed + 's';
-      }
-      if (document.getElementById('tickerFontSize')) {
-        document.getElementById('tickerFontSize').value = state.fontSize;
-        document.getElementById('tickerFontSizeVal').textContent = state.fontSize + 'px';
-      }
-      if (document.getElementById('highlightSpacing')) {
-        document.getElementById('highlightSpacing').value = state.highlightSpacing;
-        document.getElementById('highlightSpacingVal').textContent = state.highlightSpacing + 'px';
-      }
-      if (document.getElementById('tickerFont')) {
-        document.getElementById('tickerFont').value = state.fontFamily;
-      }
-      if (document.getElementById('colorText')) {
-        document.getElementById('colorText').value = state.colorText;
-        document.getElementById('colorTextHex').textContent = state.colorText;
-      }
-      if (document.getElementById('colorHighlight')) {
-        document.getElementById('colorHighlight').value = state.colorHighlight;
-        document.getElementById('colorHighlightHex').textContent = state.colorHighlight;
-      }
-      if (document.getElementById('colorBg')) {
-        document.getElementById('colorBg').value = state.colorBg;
-        document.getElementById('colorBgHex').textContent = state.colorBg;
-      }
-      if (document.getElementById('colorBorder')) {
-        document.getElementById('colorBorder').value = state.colorBorder;
-        document.getElementById('colorBorderHex').textContent = state.colorBorder;
-      }
-      if (document.getElementById('tickerBgOpacity')) {
-        document.getElementById('tickerBgOpacity').value = state.bgOpacity;
-        document.getElementById('tickerBgOpacityVal').textContent = state.bgOpacity + '%';
-      }
-      if (document.getElementById('tickerGlow')) {
-        document.getElementById('tickerGlow').value = state.glow;
-        document.getElementById('tickerGlowVal').textContent = state.glow + 'px';
-      }
-      if (document.getElementById('tickerBorderWidth')) {
-        document.getElementById('tickerBorderWidth').value = state.borderWidth;
-        document.getElementById('tickerBorderWidthVal').textContent = state.borderWidth + 'px';
-      }
-    }
-
-    function updateTickerContent() {
-      state.accentText = document.getElementById('accentLabel').value;
+      // Content mode
+      setContentMode(state.contentMode, false);
+      if (document.getElementById('bannerText')) document.getElementById('bannerText').value = state.simpleText;
       
-      const txt = document.getElementById('tickerMessages').value;
-      state.headlines = txt.split('\n').filter(line => line.trim() !== '');
-      state.separator = document.getElementById('messageSeparator').value;
-
-      // Update Label Badge
-      const badge = document.getElementById('tickerBadge');
-      if (state.accentText.trim() === '') {
-        badge.style.display = 'none';
-      } else {
-        badge.style.display = 'flex';
-        badge.textContent = state.accentText;
-      }
-
-      const isVertical = (state.position === 'left' || state.position === 'right');
-
-      if (isVertical) {
-        // Vertical layout: Stack individual letters
-        const formatHeadlineVertical = (headline) => {
-          let html = '';
-          let insideBracket = false;
-          let bracketBuffer = '';
-          
-          for (let i = 0; i < headline.length; i++) {
-            const char = headline[i];
-            if (char === '[') {
-              insideBracket = true;
-              continue;
-            } else if (char === ']') {
-              insideBracket = false;
-              // Output stacked letters inside bracket with bracket class
-              for (let j = 0; j < bracketBuffer.length; j++) {
-                const bChar = bracketBuffer[j];
-                html += `<span class="highlight-text" style="display: block; text-align: center; height: 1.2em;">${bChar === ' ' ? '&nbsp;' : bChar}</span>`;
-              }
-              bracketBuffer = '';
-              continue;
-            }
-
-            if (insideBracket) {
-              bracketBuffer += char;
-            } else {
-              html += `<span style="display: block; text-align: center; height: 1.2em;">${char === ' ' ? '&nbsp;' : char}</span>`;
-            }
-          }
-          return html;
-        };
-
-        const verticalSeparatorHTML = `<div style="display: block; margin: 20px 0; opacity: 0.5; text-align: center;">${state.separator}</div>`;
-        const rawTextHTML = state.headlines.map(formatHeadlineVertical).join(verticalSeparatorHTML);
-
-        // Double track vertically for infinite loop scrolling
-        const trackHTML = `
-          <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
-            ${rawTextHTML}
-          </div>
-          ${verticalSeparatorHTML}
-          <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
-            ${rawTextHTML}
-          </div>
-        `;
-        document.getElementById('tickerContent').innerHTML = trackHTML;
-
-      } else {
-        // Horizontal layout: Normal scrolling text with no literal spaces around brackets, and CSS margin controlling the highlight spacing!
-        const rawTextHTML = state.headlines.map(headline => {
-          const formatted = headline.replace(/\s*\[(.*?)\]\s*/g, '<span class="highlight-text">$1</span>');
-          return `<span class="headline-item">${formatted}</span>`;
-        }).join(` &nbsp; <span style="opacity: 0.5;">${state.separator}</span> &nbsp; `);
-
-        // Create a double track to allow loop seamless transition
-        const trackHTML = `
-          <div style="display: inline-flex; align-items: center; gap: 40px; white-space: nowrap;">
-            ${rawTextHTML}
-          </div>
-          &nbsp; &nbsp; <span style="opacity: 0.5;">${state.separator}</span> &nbsp; &nbsp; 
-          <div style="display: inline-flex; align-items: center; gap: 40px; white-space: nowrap;">
-            ${rawTextHTML}
-          </div>
-        `;
-        document.getElementById('tickerContent').innerHTML = trackHTML;
-      }
-
-      saveSetup();
-    }
-
-    function updateTickerLayout() {
-      state.position = document.getElementById('tickerPosition').value;
-      const bar = document.getElementById('tickerBar');
-      const track = document.getElementById('tickerContent');
-
-      // Clear layout classes
-      bar.className = 'ticker-bar';
-      track.className = 'ticker-content';
-
-      // Set new layout classes
-      bar.classList.add(`position-${state.position}`);
-
-      if (state.position === 'top' || state.position === 'bottom') {
-        track.classList.add('scroll-horizontal');
-      } else {
-        track.classList.add('scroll-vertical');
-      }
-
-      updateTickerContent(); // Re-render content layout
-      saveSetup();
-    }
-
-    function updateTickerSpeed(val) {
-      state.speed = parseInt(val);
-      document.getElementById('tickerSpeedVal').textContent = val + 's';
-      updateStyleCSS();
-      saveSetup();
-    }
-
-    function updateTickerFontSize(val) {
-      state.fontSize = parseInt(val);
-      document.getElementById('tickerFontSizeVal').textContent = val + 'px';
-      updateStyleCSS();
-      saveSetup();
-    }
-
-    function updateHighlightSpacing(val) {
-      state.highlightSpacing = parseInt(val);
-      document.getElementById('highlightSpacingVal').textContent = val + 'px';
-      updateStyleCSS();
-      saveSetup();
-    }
-
-    function updateTickerStyles() {
-      state.fontFamily = document.getElementById('tickerFont').value;
-      
-      // Pull color picker inputs
-      state.colorText = document.getElementById('colorText').value;
-      state.colorHighlight = document.getElementById('colorHighlight').value;
-      state.colorBg = document.getElementById('colorBg').value;
-      state.colorBorder = document.getElementById('colorBorder').value;
-      state.bgOpacity = parseInt(document.getElementById('tickerBgOpacity').value);
-      state.glow = parseInt(document.getElementById('tickerGlow').value);
-      state.borderWidth = parseInt(document.getElementById('tickerBorderWidth').value);
-
-      // Update hexadecimal labels
-      document.getElementById('colorTextHex').textContent = state.colorText;
-      document.getElementById('colorHighlightHex').textContent = state.colorHighlight;
-      document.getElementById('colorBgHex').textContent = state.colorBg;
-      document.getElementById('colorBorderHex').textContent = state.colorBorder;
-      document.getElementById('tickerBgOpacityVal').textContent = state.bgOpacity + '%';
-      document.getElementById('tickerGlowVal').textContent = state.glow + 'px';
-      document.getElementById('tickerBorderWidthVal').textContent = state.borderWidth + 'px';
-
-      updateStyleCSS();
-      saveSetup();
-    }
-
-    function hexToRgb(hex) {
-      const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
-      hex = hex.replace(shorthandRegex, (m, r, g, b) => r + r + g + g + b + b);
-      const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-      return result ? {
-        r: parseInt(result[1], 16),
-        g: parseInt(result[2], 16),
-        b: parseInt(result[3], 16)
-      } : { r: 0, g: 0, b: 0 };
-    }
-
-    function updateStyleCSS() {
-      const rgbBg = hexToRgb(state.colorBg);
-      const bgStyleStr = `rgba(${rgbBg.r}, ${rgbBg.g}, ${rgbBg.b}, ${state.bgOpacity / 100})`;
-
-      // Create or get dynamic CSS variables element
-      let styleSheet = document.getElementById('dynamic-ticker-css');
-      if (!styleSheet) {
-        styleSheet = document.createElement('style');
-        styleSheet.id = 'dynamic-ticker-css';
-        document.head.appendChild(styleSheet);
-      }
-
-      styleSheet.innerHTML = `
-        :root {
-          --ticker-font: ${state.fontFamily};
-          --ticker-text-color: ${state.colorText};
-          --ticker-highlight-color: ${state.colorHighlight};
-          --ticker-bg-color: ${bgStyleStr};
-          --ticker-border-color: ${state.colorBorder};
-          --ticker-border-width: ${state.borderWidth}px;
-          --ticker-glow-intensity: ${state.glow}px;
-          --ticker-font-size: ${state.fontSize}px;
-          --ticker-speed: ${85 - state.speed}s; /* invert so higher value = faster */
-          --highlight-spacing: ${state.highlightSpacing}px;
+      // Separator
+      const sepSelect = document.getElementById('separatorSelect');
+      const customSepInput = document.getElementById('customSeparatorInput');
+      if (sepSelect) {
+        if (['✦', '★', '🌸', '☕', '🎀', '●', '|'].includes(state.separator)) {
+          sepSelect.value = state.separator;
+          customSepInput.style.display = 'none';
+        } else {
+          sepSelect.value = 'custom';
+          customSepInput.style.display = 'block';
+          customSepInput.value = state.customSeparator;
         }
-      `;
+      }
+
+      // Prefix
+      if (document.getElementById('prefixToggle')) document.getElementById('prefixToggle').checked = state.prefixEnabled;
+      if (document.getElementById('prefixIcon')) document.getElementById('prefixIcon').value = state.prefixIcon;
+      if (document.getElementById('prefixText')) document.getElementById('prefixText').value = state.prefixText;
+
+      // Position & geometry
+      if (document.getElementById('positionPreset')) document.getElementById('positionPreset').value = state.positionPreset;
+      if (document.getElementById('customYRow')) {
+        document.getElementById('customYRow').style.display = state.positionPreset === 'pos-custom' ? 'block' : 'none';
+      }
+      if (document.getElementById('customY')) {
+        document.getElementById('customY').value = state.customY;
+        document.getElementById('customYVal').textContent = state.customY + '%';
+      }
+      if (document.getElementById('bannerHeight')) {
+        document.getElementById('bannerHeight').value = state.bannerHeight;
+        document.getElementById('bannerHeightVal').textContent = state.bannerHeight + 'px';
+      }
+      if (document.getElementById('bannerWidth')) {
+        document.getElementById('bannerWidth').value = state.bannerWidth || 100;
+        document.getElementById('bannerWidthVal').textContent = (state.bannerWidth || 100) + '%';
+      }
+      if (document.getElementById('borderRadius')) {
+        document.getElementById('borderRadius').value = state.borderRadius;
+        document.getElementById('borderRadiusVal').textContent = state.borderRadius + 'px';
+      }
+      if (document.getElementById('bannerOpacity')) {
+        document.getElementById('bannerOpacity').value = state.bannerOpacity;
+        document.getElementById('bannerOpacityVal').textContent = state.bannerOpacity + '%';
+      }
+
+      if (document.getElementById('shadowToggle')) document.getElementById('shadowToggle').checked = state.dropShadow;
+
+      // Typography & animation
+      if (document.getElementById('fontFamily')) document.getElementById('fontFamily').value = state.fontFamily;
+      if (document.getElementById('fontSize')) {
+        document.getElementById('fontSize').value = state.fontSize;
+        document.getElementById('fontSizeVal').textContent = state.fontSize + 'px';
+      }
+      if (document.getElementById('fontWeight')) document.getElementById('fontWeight').value = state.fontWeight;
+      if (document.getElementById('letterSpacing')) {
+        document.getElementById('letterSpacing').value = state.letterSpacing;
+        document.getElementById('letterSpacingVal').textContent = state.letterSpacing + 'px';
+      }
+      if (document.getElementById('scrollSpeed')) {
+        document.getElementById('scrollSpeed').value = state.scrollSpeed;
+        document.getElementById('scrollSpeedVal').textContent = state.scrollSpeed + 's';
+      }
+      if (document.getElementById('scrollDirection')) document.getElementById('scrollDirection').value = state.scrollDirection;
+      if (document.getElementById('pauseOnHoverToggle')) document.getElementById('pauseOnHoverToggle').checked = state.pauseOnHover;
+
+      // Colors
+      syncColorInputs();
+      if (document.getElementById('highlightStyle')) document.getElementById('highlightStyle').value = state.highlightStyle || 'color';
+      if (document.getElementById('showBracketsToggle')) document.getElementById('showBracketsToggle').checked = !!state.showHighlightBrackets;
+      renderMultiItemsList();
     }
 
-    // Monitor backdrop toggles
+    function syncColorInputs() {
+      const colors = ['bannerBgColor', 'bannerTextColor', 'bannerBorderColor', 'badgeBgColor', 'badgeTextColor', 'separatorColor', 'highlightColor'];
+      colors.forEach(key => {
+        const input = document.getElementById(key);
+        if (input) input.value = state[key];
+        
+        if (key === 'bannerBgColor' && document.getElementById('previewBgColor')) {
+          document.getElementById('previewBgColor').style.backgroundColor = state[key];
+        }
+        if (key === 'bannerTextColor' && document.getElementById('previewTextColor')) {
+          document.getElementById('previewTextColor').style.backgroundColor = state[key];
+        }
+        if (key === 'bannerBorderColor' && document.getElementById('previewBorderColor')) {
+          document.getElementById('previewBorderColor').style.backgroundColor = state[key];
+        }
+        if (key === 'badgeBgColor' && document.getElementById('previewBadgeBg')) {
+          document.getElementById('previewBadgeBg').style.backgroundColor = state[key];
+        }
+        if (key === 'badgeTextColor' && document.getElementById('badgeTextColorHex')) {
+          document.getElementById('badgeTextColorHex').textContent = state[key];
+        }
+        if (key === 'separatorColor' && document.getElementById('separatorColorHex')) {
+          document.getElementById('separatorColorHex').textContent = state[key];
+        }
+        if (key === 'highlightColor' && document.getElementById('highlightColorHex')) {
+          document.getElementById('highlightColorHex').textContent = state[key];
+        }
+      });
+
+      document.querySelectorAll('.palette-btn').forEach(btn => {
+        if (btn.getAttribute('data-preset') === state.preset) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    // Render Banner HTML & Apply Styles
+    function formatMarkupText(rawText) {
+      const escaped = escapeHtml(rawText);
+      const regex = /\[(.*?)\]/g;
+      return escaped.replace(regex, (match, inner) => {
+        const textToDisplay = state.showHighlightBrackets ? `[${inner}]` : inner;
+        let extraClass = '';
+        let extraStyle = `color: ${state.highlightColor};`;
+
+        if (state.highlightStyle === 'pill') {
+          extraClass = ' style-pill';
+          extraStyle += ` background-color: ${hexToRgba(state.highlightColor, 18)}; border-color: ${hexToRgba(state.highlightColor, 40)};`;
+        } else if (state.highlightStyle === 'underline') {
+          extraClass = ' style-underline';
+          extraStyle += ` border-bottom-color: ${state.highlightColor};`;
+        }
+
+        return `<span class="ticker-highlight${extraClass}" style="${extraStyle}">${textToDisplay}</span>`;
+      });
+    }
+
+    function renderBanner() {
+      const block1 = document.getElementById('marqueeBlock1');
+      const block2 = document.getElementById('marqueeBlock2');
+      if (!block1 || !block2) return;
+
+      const sepChar = state.separator === 'custom' ? state.customSeparator : state.separator;
+      const sepHTML = `<span class="ticker-separator" style="color: ${state.separatorColor};">${sepChar}</span>`;
+
+      let contentHTML = '';
+
+      if (state.contentMode === 'simple') {
+        // Split text content by line (one item/sentence per line)
+        const lines = state.simpleText.split('\n')
+          .map(line => line.trim())
+          .filter(line => line.length > 0);
+
+        if (lines.length === 0) {
+          contentHTML = `
+            <div class="ticker-item">
+              <span class="ticker-text">Enter some announcements...</span>
+            </div>
+            ${sepHTML}
+          `;
+        } else {
+          contentHTML = lines.map(line => `
+            <div class="ticker-item">
+              <span class="ticker-text">${formatMarkupText(line)}</span>
+            </div>
+            ${sepHTML}
+          `).join('');
+        }
+      } else {
+        // Multi-message items with optional tags
+        contentHTML = state.multiItems.map(item => {
+          const badgeHTML = item.badge ? `<span class="ticker-tag" style="background-color: ${state.badgeBgColor}; color: ${state.badgeTextColor};">${escapeHtml(item.badge)}</span>` : '';
+          return `
+            <div class="ticker-item">
+              ${badgeHTML}
+              <span class="ticker-text">${formatMarkupText(item.text)}</span>
+            </div>
+            ${sepHTML}
+          `;
+        }).join('');
+      }
+
+      block1.innerHTML = contentHTML;
+      block2.innerHTML = contentHTML;
+
+      // Apply container styling
+      applyBannerStyles();
+    }
+
+    function hexToRgba(hex, alphaPercent) {
+      hex = hex.replace('#', '');
+      if (hex.length === 3) {
+        hex = hex.split('').map(c => c + c).join('');
+      }
+      const r = parseInt(hex.substring(0, 2), 16) || 0;
+      const g = parseInt(hex.substring(2, 4), 16) || 0;
+      const b = parseInt(hex.substring(4, 6), 16) || 0;
+      const a = (alphaPercent / 100).toFixed(2);
+      return `rgba(${r}, ${g}, ${b}, ${a})`;
+    }
+
+    function applyBannerStyles() {
+      const wrapper = document.getElementById('bannerWrapper');
+      const bar = document.getElementById('bannerBar');
+      const prefixBadge = document.getElementById('bannerPrefixBadge');
+      const track = document.getElementById('marqueeTrack');
+
+      if (!wrapper || !bar || !track) return;
+
+      // Position classes
+      wrapper.className = 'stream-banner-wrapper ' + state.positionPreset;
+      if (state.positionPreset === 'pos-custom') {
+        wrapper.style.top = state.customY + '%';
+        wrapper.style.padding = '0 20px';
+      } else {
+        wrapper.style.top = '';
+        wrapper.style.padding = '';
+      }
+
+      // Bar geometry and styling
+      bar.style.height = state.bannerHeight + 'px';
+      bar.style.width = (state.bannerWidth !== undefined ? state.bannerWidth : 100) + '%';
+      bar.style.borderRadius = state.borderRadius + 'px';
+      bar.style.borderColor = state.bannerBorderColor;
+
+      // Update dimension tooltip
+      const tooltip = document.getElementById('dragDimensionTooltip');
+      if (tooltip) {
+        tooltip.textContent = `Height: ${state.bannerHeight}px | Width: ${state.bannerWidth || 100}% | Font: ${state.fontSize}px`;
+      }
+      
+      const bgRgba = hexToRgba(state.bannerBgColor, state.bannerOpacity);
+      bar.style.backgroundColor = bgRgba;
+
+      if (state.dropShadow) {
+        bar.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.4)';
+      } else {
+        bar.style.boxShadow = 'none';
+      }
+
+      // Typography
+      bar.style.fontFamily = state.fontFamily;
+      bar.style.fontSize = state.fontSize + 'px';
+      bar.style.fontWeight = state.fontWeight;
+      bar.style.letterSpacing = state.letterSpacing + 'px';
+      bar.style.color = state.bannerTextColor;
+
+      // Prefix Badge
+      if (prefixBadge) {
+        if (state.prefixEnabled) {
+          prefixBadge.style.display = 'flex';
+          prefixBadge.style.backgroundColor = state.badgeBgColor;
+          prefixBadge.style.color = state.badgeTextColor;
+          document.getElementById('renderedPrefixIcon').textContent = state.prefixIcon;
+          document.getElementById('renderedPrefixText').textContent = state.prefixText;
+          prefixBadge.style.borderTopLeftRadius = (state.borderRadius > 0 ? (state.borderRadius - 2) : 0) + 'px';
+          prefixBadge.style.borderBottomLeftRadius = (state.borderRadius > 0 ? (state.borderRadius - 2) : 0) + 'px';
+        } else {
+          prefixBadge.style.display = 'none';
+        }
+      }
+
+      // Animation parameters
+      track.style.animationDuration = state.scrollSpeed + 's';
+      track.style.animationDirection = state.scrollDirection;
+      
+      if (state.pauseOnHover) {
+        track.classList.add('pause-on-hover');
+      } else {
+        track.classList.remove('pause-on-hover');
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Interactive Control Handlers
+    function setContentMode(mode, triggerRender = true) {
+      state.contentMode = mode;
+      const simpleBtn = document.querySelectorAll('#contentModeControl .segmented-item')[0];
+      const multiBtn = document.querySelectorAll('#contentModeControl .segmented-item')[1];
+      const simpleBox = document.getElementById('simpleModeContainer');
+      const multiBox = document.getElementById('multiModeContainer');
+
+      if (mode === 'simple') {
+        simpleBtn.classList.add('active');
+        multiBtn.classList.remove('active');
+        simpleBox.style.display = 'block';
+        multiBox.style.display = 'none';
+      } else {
+        simpleBtn.classList.remove('active');
+        multiBtn.classList.add('active');
+        simpleBox.style.display = 'none';
+        multiBox.style.display = 'block';
+      }
+
+      if (triggerRender) {
+        renderBanner();
+        saveSetup();
+      }
+    }
+
+    function updateBannerSimpleText(val) {
+      state.simpleText = val;
+      renderBanner();
+      saveSetup();
+    }
+
+    function renderMultiItemsList() {
+      const container = document.getElementById('messageItemsList');
+      const countLabel = document.getElementById('msgCountLabel');
+      if (!container) return;
+
+      countLabel.textContent = state.multiItems.length;
+
+      if (state.multiItems.length === 0) {
+        container.innerHTML = `<div style="text-align: center; padding: 12px; font-size: 0.78rem; color: var(--text-muted);">No ticker messages added. Add one above!</div>`;
+        return;
+      }
+
+      container.innerHTML = state.multiItems.map((item, index) => `
+        <div class="message-item-card">
+          ${item.badge ? `<span class="message-item-badge">${escapeHtml(item.badge)}</span>` : ''}
+          <span class="message-item-text" title="${escapeHtml(item.text)}">${escapeHtml(item.text)}</span>
+          <button class="message-item-delete" onclick="deleteMessageItem(${index})" title="Remove message">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addNewMessageItem() {
+      const badgeInput = document.getElementById('newMsgBadge');
+      const textInput = document.getElementById('newMsgText');
+      const text = textInput.value.trim();
+      const badge = badgeInput.value.trim().toUpperCase();
+
+      if (!text) {
+        textInput.focus();
+        return;
+      }
+
+      state.multiItems.push({ badge, text });
+      textInput.value = '';
+      badgeInput.value = '';
+
+      renderMultiItemsList();
+      renderBanner();
+      saveSetup();
+    }
+
+    function deleteMessageItem(index) {
+      state.multiItems.splice(index, 1);
+      renderMultiItemsList();
+      renderBanner();
+      saveSetup();
+    }
+
+    function updateSeparator(val) {
+      state.separator = val;
+      const customInput = document.getElementById('customSeparatorInput');
+      if (val === 'custom') {
+        customInput.style.display = 'block';
+        customInput.focus();
+      } else {
+        customInput.style.display = 'none';
+      }
+      renderBanner();
+      saveSetup();
+    }
+
+    function updateCustomSeparator(val) {
+      state.customSeparator = val || '•';
+      renderBanner();
+      saveSetup();
+    }
+
+    function togglePrefix(enabled) {
+      state.prefixEnabled = enabled;
+      applyBannerStyles();
+      saveSetup();
+    }
+
+    function updatePrefixBadge() {
+      state.prefixIcon = document.getElementById('prefixIcon').value;
+      state.prefixText = document.getElementById('prefixText').value;
+      applyBannerStyles();
+      saveSetup();
+    }
+
+    function updatePositionPreset(val) {
+      state.positionPreset = val;
+      document.getElementById('customYRow').style.display = val === 'pos-custom' ? 'block' : 'none';
+      applyBannerStyles();
+      saveSetup();
+    }
+
+    function updateCustomY(val) {
+      state.customY = parseInt(val);
+      document.getElementById('customYVal').textContent = val + '%';
+      applyBannerStyles();
+      saveSetup();
+    }
+
+    function updateBannerHeight(val) {
+      state.bannerHeight = parseInt(val);
+      document.getElementById('bannerHeightVal').textContent = val + 'px';
+      applyBannerStyles();
+      saveSetup();
+    }
+
+    function updateBannerWidth(val) {
+      state.bannerWidth = parseInt(val);
+      document.getElementById('bannerWidthVal').textContent = val + '%';
+      applyBannerStyles();
+      saveSetup();
+    }
+
+    // Interactive Drag to Move and Resize Logic
+    function initBannerDragAndResize() {
+      const wrapper = document.getElementById('bannerWrapper');
+      const monitor = document.getElementById('previewMonitor');
+      const moveBadge = document.getElementById('bannerMoveBadge');
+      const handles = document.querySelectorAll('.resize-handle');
+      const tooltip = document.getElementById('dragDimensionTooltip');
+
+      if (!wrapper || !monitor) return;
+
+      let isInteracting = false;
+      let interactionType = null;
+      let startX = 0;
+      let startY = 0;
+      let startHeight = 48;
+      let startWidth = 100;
+      let startFontSize = 18;
+
+      if (moveBadge) {
+        moveBadge.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          startInteraction('move', e);
+        });
+      }
+
+      handles.forEach(handle => {
+        handle.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const handleType = handle.getAttribute('data-handle');
+          startInteraction('resize-' + handleType, e);
+        });
+      });
+
+      function startInteraction(type, e) {
+        isInteracting = true;
+        interactionType = type;
+        startX = e.clientX;
+        startY = e.clientY;
+        startHeight = state.bannerHeight || 48;
+        startWidth = state.bannerWidth !== undefined ? state.bannerWidth : 100;
+        startFontSize = state.fontSize || 18;
+
+        if (type === 'move') {
+          wrapper.classList.add('is-dragging');
+          if (state.positionPreset !== 'pos-custom') {
+            state.positionPreset = 'pos-custom';
+            const presetSelect = document.getElementById('positionPreset');
+            if (presetSelect) presetSelect.value = 'pos-custom';
+            const customYRow = document.getElementById('customYRow');
+            if (customYRow) customYRow.style.display = 'block';
+          }
+        } else {
+          wrapper.classList.add('is-resizing');
+        }
+
+        document.addEventListener('pointermove', onPointerMove);
+        document.addEventListener('pointerup', onPointerUp);
+        document.addEventListener('pointercancel', onPointerUp);
+      }
+
+      function onPointerMove(e) {
+        if (!isInteracting) return;
+
+        const deltaX = e.clientX - startX;
+        const deltaY = e.clientY - startY;
+        const monitorRect = monitor.getBoundingClientRect();
+
+        if (interactionType === 'move') {
+          const relativeY = e.clientY - monitorRect.top;
+          let newYPercent = Math.round((relativeY / monitorRect.height) * 100);
+          newYPercent = Math.max(0, Math.min(92, newYPercent));
+          
+          state.customY = newYPercent;
+          const customYInput = document.getElementById('customY');
+          const customYVal = document.getElementById('customYVal');
+          if (customYInput) customYInput.value = newYPercent;
+          if (customYVal) customYVal.textContent = newYPercent + '%';
+
+          applyBannerStyles();
+          if (tooltip) {
+            tooltip.textContent = `Vertical Y: ${newYPercent}% | Height: ${state.bannerHeight}px`;
+          }
+        } else if (interactionType === 'resize-bottom') {
+          let newHeight = Math.round(startHeight + deltaY);
+          newHeight = Math.max(30, Math.min(100, newHeight));
+          
+          state.bannerHeight = newHeight;
+          const heightInput = document.getElementById('bannerHeight');
+          const heightVal = document.getElementById('bannerHeightVal');
+          if (heightInput) heightInput.value = newHeight;
+          if (heightVal) heightVal.textContent = newHeight + 'px';
+
+          applyBannerStyles();
+        } else if (interactionType === 'resize-top') {
+          let newHeight = Math.round(startHeight - deltaY);
+          newHeight = Math.max(30, Math.min(100, newHeight));
+          
+          state.bannerHeight = newHeight;
+          const heightInput = document.getElementById('bannerHeight');
+          const heightVal = document.getElementById('bannerHeightVal');
+          if (heightInput) heightInput.value = newHeight;
+          if (heightVal) heightVal.textContent = newHeight + 'px';
+
+          applyBannerStyles();
+        } else if (interactionType === 'resize-right') {
+          const widthDeltaPercent = (deltaX / (monitorRect.width * 0.5)) * 100;
+          let newWidth = Math.round(startWidth + widthDeltaPercent);
+          newWidth = Math.max(40, Math.min(100, newWidth));
+
+          state.bannerWidth = newWidth;
+          const widthInput = document.getElementById('bannerWidth');
+          const widthVal = document.getElementById('bannerWidthVal');
+          if (widthInput) widthInput.value = newWidth;
+          if (widthVal) widthVal.textContent = newWidth + '%';
+
+          applyBannerStyles();
+        } else if (interactionType === 'resize-left') {
+          const widthDeltaPercent = (-deltaX / (monitorRect.width * 0.5)) * 100;
+          let newWidth = Math.round(startWidth + widthDeltaPercent);
+          newWidth = Math.max(40, Math.min(100, newWidth));
+
+          state.bannerWidth = newWidth;
+          const widthInput = document.getElementById('bannerWidth');
+          const widthVal = document.getElementById('bannerWidthVal');
+          if (widthInput) widthInput.value = newWidth;
+          if (widthVal) widthVal.textContent = newWidth + '%';
+
+          applyBannerStyles();
+        } else if (interactionType.startsWith('resize-corner-')) {
+          const mult = interactionType.includes('b') ? 1 : -1;
+          const scaleDelta = (deltaY * mult) / 80;
+          let newHeight = Math.round(startHeight * (1 + scaleDelta));
+          newHeight = Math.max(30, Math.min(100, newHeight));
+
+          let newFontSize = Math.round(startFontSize * (1 + scaleDelta));
+          newFontSize = Math.max(14, Math.min(36, newFontSize));
+
+          state.bannerHeight = newHeight;
+          state.fontSize = newFontSize;
+
+          const heightInput = document.getElementById('bannerHeight');
+          const heightVal = document.getElementById('bannerHeightVal');
+          if (heightInput) heightInput.value = newHeight;
+          if (heightVal) heightVal.textContent = newHeight + 'px';
+
+          const fontInput = document.getElementById('fontSize');
+          const fontVal = document.getElementById('fontSizeVal');
+          if (fontInput) fontInput.value = newFontSize;
+          if (fontVal) fontVal.textContent = newFontSize + 'px';
+
+          applyBannerStyles();
+        }
+      }
+
+      function onPointerUp() {
+        if (!isInteracting) return;
+        isInteracting = false;
+        interactionType = null;
+        wrapper.classList.remove('is-dragging');
+        wrapper.classList.remove('is-resizing');
+
+        document.removeEventListener('pointermove', onPointerMove);
+        document.removeEventListener('pointerup', onPointerUp);
+        document.removeEventListener('pointercancel', onPointerUp);
+
+        saveSetup();
+      }
+    }
+
+    function updateBorderRadius(val) {
+      state.borderRadius = parseInt(val);
+      document.getElementById('borderRadiusVal').textContent = val + 'px';
+      applyBannerStyles();
+      saveSetup();
+    }
+
+    function updateBannerOpacity(val) {
+      state.bannerOpacity = parseInt(val);
+      document.getElementById('bannerOpacityVal').textContent = val + '%';
+      applyBannerStyles();
+      saveSetup();
+    }
+
+
+
+    function updateShadow(enabled) {
+      state.dropShadow = enabled;
+      applyBannerStyles();
+      saveSetup();
+    }
+
+    function updateFontFamily(val) {
+      state.fontFamily = val;
+      applyBannerStyles();
+      saveSetup();
+    }
+
+    function updateFontSize(val) {
+      state.fontSize = parseInt(val);
+      document.getElementById('fontSizeVal').textContent = val + 'px';
+      applyBannerStyles();
+      saveSetup();
+    }
+
+    function updateFontWeight(val) {
+      state.fontWeight = val;
+      applyBannerStyles();
+      saveSetup();
+    }
+
+    function updateLetterSpacing(val) {
+      state.letterSpacing = parseFloat(val);
+      document.getElementById('letterSpacingVal').textContent = val + 'px';
+      applyBannerStyles();
+      saveSetup();
+    }
+
+    function updateScrollSpeed(val) {
+      state.scrollSpeed = parseInt(val);
+      document.getElementById('scrollSpeedVal').textContent = val + 's';
+      applyBannerStyles();
+      saveSetup();
+    }
+
+    function updateScrollDirection(val) {
+      state.scrollDirection = val;
+      applyBannerStyles();
+      saveSetup();
+    }
+
+    function updatePauseOnHover(enabled) {
+      state.pauseOnHover = enabled;
+      applyBannerStyles();
+      saveSetup();
+    }
+
+    function applyColorPreset(presetKey) {
+      state.preset = presetKey;
+      const palette = THEME_PRESETS[presetKey];
+      if (palette) {
+        Object.assign(state, palette);
+        syncColorInputs();
+        renderBanner();
+        saveSetup();
+      }
+    }
+
+    function updateColorProperty(prop, val) {
+      state[prop] = val;
+      state.preset = 'custom';
+      document.querySelectorAll('.palette-btn').forEach(btn => btn.classList.remove('active'));
+      
+      syncColorInputs();
+      renderBanner();
+      saveSetup();
+    }
+
+    function updateHighlightStyle(val) {
+      state.highlightStyle = val;
+      renderBanner();
+      saveSetup();
+    }
+
+    function toggleShowBrackets(checked) {
+      state.showHighlightBrackets = checked;
+      renderBanner();
+      saveSetup();
+    }
+
+    function quickSampleMessage() {
+      const samples = [
+        "✦ Welcome to the stream! [Cozy vibes only] ✦\n✦ Follow & subscribe to join our [friendly community]! ✦\n✦ Don't forget to [stay hydrated] and take stretch breaks! ✦\n✦ Next stream: [Tomorrow 7:00 PM EST] ✦",
+        "🌸 Current Game: [Animal Crossing: New Horizons] 🌸\n🌸 Playing with [viewers today]! Type !join in chat 🌸\n🌸 Remember to be kind, welcoming and [respectful]! 🌸",
+        "☕ Cozy Lounge stream is [LIVE]! ☕\n☕ Chill lofi music playing. Grab a [warm drink]~ ☕\n☕ Type !playlist or !song for current music list ☕",
+        "🎮 Sub Goal: [85 / 100] cozy members! 🎮\n🎮 Top supporter shoutout to our amazing [moderators]! 🎮\n🎮 New merchandise dropping [this weekend]! 🎮"
+      ];
+      const random = samples[Math.floor(Math.random() * samples.length)];
+      state.simpleText = random;
+      document.getElementById('bannerText').value = random;
+      renderBanner();
+      saveSetup();
+    }
+
     function changeScreenBg(mode, customHex = null) {
       const monitor = document.getElementById('previewMonitor');
       monitor.className = 'virtual-screen';
-      monitor.style.backgroundColor = ''; // Clear custom styles
+      monitor.style.backgroundColor = '';
+
+      document.querySelectorAll('.bg-option, .bg-custom-wrapper').forEach(el => el.classList.remove('active'));
 
       if (mode === 'dark') {
         monitor.classList.add('bg-dark');
-        document.querySelectorAll('.bg-option').forEach(el => el.classList.remove('active'));
-        document.querySelector('.bg-option.bg-dark').classList.add('active');
-        document.querySelector('.bg-custom-wrapper').style.borderColor = 'var(--border)';
+        const opt = document.querySelector('.bg-option.bg-dark');
+        if (opt) opt.classList.add('active');
+        state.screenBg = 'dark';
       } else if (mode === 'greenscreen') {
         monitor.classList.add('bg-greenscreen');
-        document.querySelectorAll('.bg-option').forEach(el => el.classList.remove('active'));
-        document.querySelector('.bg-option.bg-greenscreen').classList.add('active');
-        document.querySelector('.bg-custom-wrapper').style.borderColor = 'var(--border)';
+        const opt = document.querySelector('.bg-option.bg-greenscreen');
+        if (opt) opt.classList.add('active');
+        state.screenBg = 'greenscreen';
       } else if (mode === 'custom') {
-        document.querySelectorAll('.bg-option').forEach(el => el.classList.remove('active'));
-        document.querySelector('.bg-custom-wrapper').style.borderColor = 'var(--brand)';
-        monitor.style.backgroundColor = customHex;
-        document.getElementById('bgCustomHex').textContent = customHex;
+        const hex = customHex || document.getElementById('bgCustomColor').value;
+        const wrapper = document.getElementById('bgCustomWrapper');
+        if (wrapper) wrapper.classList.add('active');
+        monitor.style.backgroundColor = hex;
+        const hexEl = document.getElementById('bgCustomHex');
+        if (hexEl) hexEl.textContent = hex;
+        state.screenBg = 'custom';
       }
     }
 
@@ -1304,8 +2761,8 @@
       toast.className = 'obs-indicator-toast';
       toast.id = 'obsModeToast';
       toast.innerHTML = `
-        <span>💡</span>
-        <span>OBS Mode Active. Press <strong>ESC</strong> or hover the bottom edge to reveal the settings panel.</span>
+        <span>📢</span>
+        <span>Stream Overlay Mode active! Press <strong>ESC</strong> or hover at bottom of screen to exit.</span>
       `;
       document.body.appendChild(toast);
       
@@ -1320,21 +2777,74 @@
       if (toast) toast.remove();
     }
 
+    // Download Standalone HTML file with state baked directly in
+    function downloadAsHtml() {
+      const bakedState = { 
+        ...state, 
+        fileId: 'file_' + Math.random().toString(36).substr(2, 9) 
+      };
+      
+      const clone = document.documentElement.cloneNode(true);
+      const bodyEl = clone.querySelector('body');
+      if (bodyEl) {
+        bodyEl.classList.remove('obs-mode');
+      }
+      
+      const toastEl = clone.querySelector('#obsModeToast');
+      if (toastEl) toastEl.remove();
+
+      let docContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+      
+      const stateRegex = /let\s+state\s*=\s*\{[\s\S]*?\};/;
+      const serializedState = `let state = ${JSON.stringify(bakedState, null, 2)};`;
+      docContent = docContent.replace(stateRegex, serializedState);
+
+      const blob = new Blob([docContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'scrolling_banner_overlay.html';
+      document.body.appendChild(a);
+      a.click();
+
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 100);
+    }
+
+    // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        exitObsMode();
+        if (document.body.classList.contains('obs-mode')) {
+          exitObsMode();
+        } else if (document.getElementById('setupModal').style.display === 'flex') {
+          toggleSetupModal();
+        }
       }
     });
 
-    // Startup Initialization
+    // Enter key inside new message inputs triggers add
+    document.getElementById('newMsgText').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        addNewMessageItem();
+      }
+    });
+    document.getElementById('newMsgBadge').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        document.getElementById('newMsgText').focus();
+      }
+    });
+
+    // Initialize application
     window.addEventListener('DOMContentLoaded', () => {
       loadSetup();
       syncUIFromState();
-      updateTickerContent();
-      updateTickerLayout();
-      updateStyleCSS();
-      updateTickerStyles();
+      renderBanner();
+      initBannerDragAndResize();
     });
   </script>
-</body>
-</html>
+
+
+</body></html>
